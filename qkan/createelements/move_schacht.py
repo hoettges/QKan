@@ -8,7 +8,8 @@ from qgis.utils import iface
 from qgis.PyQt.QtWidgets import QMessageBox, QAction
 from qgis.gui import QgsAdvancedDigitizingDockWidget
 
-from .datenquelle import datenquelle_waehlen_direkt, layer_finden
+from qkan.inspektion.datenquelle import layer_finden
+from .datenquelle import datenquelle_des_projekts
 
 
 LOGGER = logging.getLogger(__name__)
@@ -323,11 +324,9 @@ def change_schacht():
 
     project = QgsProject.instance()
 
-    datenquelle = datenquelle_waehlen_direkt(
+    datenquelle = datenquelle_des_projekts(
         project,
         ("schaechte", "haltungen", "anschlussleitungen"),
-        iface.mainWindow(),
-        "QKan – Schacht verschieben",
         getattr(change_schacht, "_datenquelle", None)
         if getattr(change_schacht, "_active", False)
         else None,

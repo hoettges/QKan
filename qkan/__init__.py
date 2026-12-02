@@ -49,8 +49,8 @@ PLUGIN_LIST = [
     "uploadPostgis.application.UploadPostgis",
     "sync.application.Synchronisation",
     "info.application.Infos",
+    "createelements.application.CreateElements",
     "inspektion.application.Inspektion",
-    # "createelements.application.CreateElements",
     "netzuebersicht.application.NetzuebersichtPlugin",
     "untersuchungsverwaltung.application.UntersuchungsverwaltungApplication",
 ]
@@ -356,7 +356,10 @@ class QKan:
             self.toolbar_6 = self.iface.addToolBar("QKan-Inspektion")
             self.toolbar_6.setObjectName("QKan-Inspektion")
 
-        self._qkan_toolbar_manager = ToolbarManager(self)           # todo: erzeugt bei Modultests Fehler
+
+
+
+        self._qkan_toolbar_manager = ToolbarManager(self)
         for plugin in self.plugins:
             if hasattr(plugin, 'initGui'):
                 plugin.initGui()
@@ -370,7 +373,9 @@ class QKan:
             parent=self.iface.mainWindow(),
         )
         self.sort_actions()
-        self._qkan_toolbar_manager.activate()                       # todo: erzeugt bei Modultests Fehler
+        self._qkan_toolbar_manager.activate()
+
+
 
     def sort_actions(self) -> None:
         # Finally sort all actions
@@ -403,6 +408,7 @@ class QKan:
             strakat = self.menu.addMenu("STRAKAT")
             flaechen = self.menu.addMenu("Flächenverarbeitung")
             zustand = self.menu.addMenu("Zustandsbewertung")
+            elementerzeugung = self.menu.addMenu("Elementerzeugung")
             inspektion = self.menu.addMenu("Inspektion")
             substanz = self.menu.addMenu("Substanzbewertung")
             flood2D = self.menu.addMenu("Überflutung")
@@ -466,10 +472,12 @@ class QKan:
             safe_add_action(zustand, "Inspektionsdaten anpassen")
             safe_add_action(zustand, "Haltungsbericht")
 
-            safe_add_action(inspektion, "Schacht erstellen")
-            safe_add_action(inspektion, "Haltung erstellen")
-            safe_add_action(inspektion, "Schacht verschieben")
-            safe_add_action(inspektion, "Haltung verschieben")
+            safe_add_action(elementerzeugung, "Schacht erstellen")
+            safe_add_action(elementerzeugung, "Haltung erstellen")
+            safe_add_action(elementerzeugung, "Schacht verschieben")
+            safe_add_action(elementerzeugung, "Haltung verschieben")
+            safe_add_action(elementerzeugung, "Anschlussleitung erstellen")
+            safe_add_action(elementerzeugung, "Anschlussleitung verschieben")
             safe_add_action(inspektion, "M150 Export")
             safe_add_action(inspektion, "M150 Import")
             safe_add_action(inspektion, "Befahrungsmedien")
