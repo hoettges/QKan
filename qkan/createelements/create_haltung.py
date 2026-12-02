@@ -11,7 +11,8 @@ from qgis.core import (
 from qgis.utils import iface, pluginDirectory
 from qgis.PyQt.QtWidgets import QMessageBox, QLineEdit, QDialog, QPushButton
 
-from .datenquelle import datenquelle_waehlen_direkt, layer_finden
+from qkan.inspektion.datenquelle import layer_finden
+from .datenquelle import datenquelle_des_projekts
 
 
 def create_haltung():
@@ -23,11 +24,9 @@ def create_haltung():
     # Haltungs-Layer finden
     # ------------------------------------------
 
-    datenquelle = datenquelle_waehlen_direkt(
+    datenquelle = datenquelle_des_projekts(
         project,
         ("haltungen", "schaechte"),
-        iface.mainWindow(),
-        "QKan – Haltung erstellen",
         getattr(create_haltung, "_datenquelle", None)
         if getattr(create_haltung, "_active", False)
         else None,
@@ -159,7 +158,7 @@ def create_haltung():
 
     create_form_path = os.path.join(
         pluginDirectory("qkan"),
-        "inspektion",
+        "createelements",
         "res",
         "qkan_create_haltungen.ui"
     )
