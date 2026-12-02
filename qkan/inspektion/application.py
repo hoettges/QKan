@@ -2,11 +2,13 @@
 
 from pathlib import Path
 
+from qgis.core import QgsProject
 from qgis.gui import QgisInterface
 
 from qkan import QKan
 from qkan.plugin import QKanPlugin
 
+from .atlas_layout import AtlasLayoutBeimLesen
 from .befahrungsmedien import BefahrungsmedienPlugin
 
 
@@ -19,6 +21,7 @@ class Inspektion(QKanPlugin):
         :param iface: Aktive QGIS-Schnittstelle.
         """
         super().__init__(iface)
+        self._atlas_layout = AtlasLayoutBeimLesen()
         self.medienplayer = BefahrungsmedienPlugin(iface)
 
     def initGui(self):
@@ -58,9 +61,15 @@ class Inspektion(QKanPlugin):
 
         # TV-Befahrung / Medienplayer
         self.medienplayer.initGui()
+        projekt = QgsProject.instance()
+        projekt.readMapLayer.connect(self._atlas_layout.layer_gelesen)
+        projekt.readProject.connect(self._atlas_layout.projekt_gelesen)
 
     def unload(self) -> None:
         """Bereinigt den integrierten Medienplayer beim Entladen."""
+        projekt = QgsProject.instance()
+        projekt.readMapLayer.disconnect(self._atlas_layout.layer_gelesen)
+        projekt.readProject.disconnect(self._atlas_layout.projekt_gelesen)
         self.medienplayer.unload()
         super().unload()
 
