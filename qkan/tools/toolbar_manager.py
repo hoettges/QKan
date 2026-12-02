@@ -76,7 +76,10 @@ class ToolbarManager(QObject):
         self.settings = QSettings()
         self._dirty = True
         self._watched = set()
-        self._new_action_check_pending = False
+        self._closed = False
+        self._new_action_timer = QTimer(self)
+        self._new_action_timer.setSingleShot(True)
+        self._new_action_timer.timeout.connect(self._on_toolbar_changed)
         self._other_menu = None
         self._other_actions = {}  # Aktionen, die QKan bisher keinem Hauptmenue zuordnet
         self.entries = {}  # toolbar objectName -> ALLE Aktionen, auch ausgeblendete
@@ -160,15 +163,15 @@ class ToolbarManager(QObject):
 
     def eventFilter(self, obj, event):
         # Spezial-Buttons kommen in QKan auch per toolbar.addWidget() hinzu.
-        if event.type() == QEvent.ActionAdded and obj in self.toolbars.values():
-            if not self._new_action_check_pending:
-                self._new_action_check_pending = True
-                QTimer.singleShot(0, self._on_toolbar_changed)
+        if (not self._closed and event.type() == QEvent.ActionAdded
+                and obj in self.toolbars.values()):
+            if not self._new_action_timer.isActive():
+                self._new_action_timer.start(0)
         return False
 
     def _on_toolbar_changed(self):
-        self._new_action_check_pending = False
-        self.discover()
+        if not self._closed:
+            self.discover()
 
     def _watch_toolbar(self, bar):
         if bar not in self._watched:
@@ -299,7 +302,11 @@ class ToolbarManager(QObject):
                     self._enabled(bar, action) for action in entries))
 
     def close(self):
-        """Eventfilter der Toolbar-Verwaltung beim Entladen entfernen."""
+        """Ausstehende Aktualisierung stoppen und Eventfilter entfernen."""
+        if self._closed:
+            return
+        self._closed = True
+        self._new_action_timer.stop()
         for bar in list(self._watched):
             try:
                 bar.removeEventFilter(self)
