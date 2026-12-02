@@ -476,6 +476,8 @@ class QKan:
             safe_add_action(elementerzeugung, "Haltung erstellen")
             safe_add_action(elementerzeugung, "Schacht verschieben")
             safe_add_action(elementerzeugung, "Haltung verschieben")
+            safe_add_action(elementerzeugung, "Anschlussleitung erstellen")
+            safe_add_action(elementerzeugung, "Anschlussleitung verschieben")
             safe_add_action(inspektion, "M150 Export")
             safe_add_action(inspektion, "M150 Import")
             safe_add_action(inspektion, "Befahrungsmedien")
