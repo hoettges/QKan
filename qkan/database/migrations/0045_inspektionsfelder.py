@@ -3,7 +3,7 @@ from qkan.utils import get_logger
 
 VERSION = "3.4.22"  # must be higher than previous one and correspond with QKan.dbVersion
 
-logger = get_logger("QKan.database.migrations.0044")
+logger = get_logger("QKan.database.migrations.0045")
 
 
 def run(dbcon: DBConnection) -> bool:
@@ -47,7 +47,7 @@ def run(dbcon: DBConnection) -> bool:
                 return False
         except Exception as err:
             logger.error_code(
-                f"Fehlgeschlagen: migration_0044, reinigung in haltungen_untersucht ergänzen: {err}"
+                f"Fehlgeschlagen: migration_0045, reinigung in haltungen_untersucht ergänzen: {err}"
             )
             return False
 
@@ -89,7 +89,7 @@ def run(dbcon: DBConnection) -> bool:
                 return False
         except Exception as err:
             logger.error_code(
-                f"Fehlgeschlagen: migration_0044, reinigung in anschlussleitungen_untersucht ergänzen: {err}"
+                f"Fehlgeschlagen: migration_0045, reinigung in anschlussleitungen_untersucht ergänzen: {err}"
             )
             return False
 
@@ -122,7 +122,7 @@ def run(dbcon: DBConnection) -> bool:
                 return False
         except Exception as err:
             logger.error_code(
-                f"Fehlgeschlagen: migration_0044, reinigung in schaechte_untersucht ergänzen: {err}"
+                f"Fehlgeschlagen: migration_0045, reinigung in schaechte_untersucht ergänzen: {err}"
             )
             return False
 
@@ -173,7 +173,7 @@ def run(dbcon: DBConnection) -> bool:
                 return False
         except Exception as err:
             logger.error_code(
-                f"Fehlgeschlagen: migration_0044, auskleidung in untersuchdat_haltung ergänzen: {err}"
+                f"Fehlgeschlagen: migration_0045, auskleidung in untersuchdat_haltung ergänzen: {err}"
             )
             return False
 
@@ -223,7 +223,7 @@ def run(dbcon: DBConnection) -> bool:
                 return False
         except Exception as err:
             logger.error_code(
-                f"Fehlgeschlagen: migration_0044, auskleidung in untersuchdat_anschlussleitung ergänzen: {err}"
+                f"Fehlgeschlagen: migration_0045, auskleidung in untersuchdat_anschlussleitung ergänzen: {err}"
             )
             return False
 
@@ -270,7 +270,7 @@ def run(dbcon: DBConnection) -> bool:
                 return False
         except Exception as err:
             logger.error_code(
-                f"Fehlgeschlagen: migration_0044, verbindung in untersuchdat_schacht ergänzen: {err}"
+                f"Fehlgeschlagen: migration_0045, verbindung in untersuchdat_schacht ergänzen: {err}"
             )
             return False
 

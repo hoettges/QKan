@@ -38,7 +38,7 @@ class AdjustTask:
 
         progress_bar.setValue(20)
 
-        with DBConnection(dbname=QKan.config.database.qkan) as db_qkan:
+        with DBConnection() as db_qkan:
 
             # SQL-Statements für dieses Modul laden
             # db_qkan.loadmodule('sync')

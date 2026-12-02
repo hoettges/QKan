@@ -11,6 +11,7 @@
 #   sync_{table}_mod
 
 import textwrap
+import os
 from qkan import enums
 from qkan.database.dbfunc import DBConnection
 from qkan.utils import get_logger, QkanDbError, QkanError
@@ -385,18 +386,18 @@ def _create_yml_spatialite(db_qkan: DBConnection):
     db_qkan.sqls.update(sqls)
 
     # Nur zur Kontrolle
-    # with open(
-    #     'C:/FHAC/hoettges/Kanalprogramme/QKan/test/work/sqlite_check.yml',
-    #     'w',
-    #     encoding = 'utf-8'
-    # ) as fw:
-    #     fw.write(f'Aktuelles Verzeichnis: {os.getcwd()}\n')
-    #     fw.write(f'{tables=}\n')
-    #     for key in db_qkan.sqls.keys():
-    #         fw.write(f"{key}:\n{db_qkan.sqls[key]}\n\n")
-    # del fw
-    #
-    # anz = len(db_qkan.sqls)
-    # logger.debug(f"Anzahl SQLs in 'sync': {anz}")
-    # for key in db_qkan.sqls['sync'].keys():
-    #     logger.debug(f"{key}:\n{db_qkan.sqls['sync'][key]}\n")
+    with open(
+        'C:/FHAC/hoettges/Kanalprogramme/QKan/test/work/sqlite_check.yml',
+        'w',
+        encoding = 'utf-8'
+    ) as fw:
+        fw.write(f'Aktuelles Verzeichnis: {os.getcwd()}\n')
+        fw.write(f'{tables=}\n')
+        for key in db_qkan.sqls.keys():
+            fw.write(f"{key}:\n{db_qkan.sqls[key]}\n\n")
+    del fw
+
+    anz = len(db_qkan.sqls)
+    logger.debug(f"Anzahl SQLs in 'sync': {anz}")
+    for key in db_qkan.sqls['sync'].keys():
+        logger.debug(f"{key}:\n{db_qkan.sqls['sync'][key]}\n")
