@@ -2,7 +2,7 @@
 <ui version="4.0">
   <class>Anschlussleitungsformular</class>
   <widget class="QWidget" name="Anschlussleitungsformular">
-    <layout class="QGridLayout" name="formGrid" columnstretch="1,1">
+    <layout class="QGridLayout" name="formGrid" columnstretch="1,1" rowstretch="0,0,0,0,1">
       <property name="leftMargin">
         <number>10</number>
       </property>
@@ -135,7 +135,7 @@
           </layout>
         </widget>
       </item>
-      <item row="2" column="0" colspan="1">
+      <item row="2" column="0" colspan="1" alignment="Qt::AlignTop">
         <widget class="QWidget" name="bereich0">
           <layout class="QVBoxLayout" name="bereich0Layout">
             <property name="leftMargin">
@@ -305,7 +305,7 @@
           </layout>
         </widget>
       </item>
-      <item row="2" column="1" colspan="1">
+      <item row="2" column="1" colspan="1" alignment="Qt::AlignTop">
         <widget class="QWidget" name="bereich1">
           <layout class="QVBoxLayout" name="bereich1Layout">
             <property name="leftMargin">
@@ -482,7 +482,7 @@
           </layout>
         </widget>
       </item>
-      <item row="3" column="0" colspan="1">
+      <item row="3" column="0" colspan="1" alignment="Qt::AlignTop">
         <widget class="QWidget" name="bereich2">
           <layout class="QVBoxLayout" name="bereich2Layout">
             <property name="leftMargin">
@@ -594,7 +594,7 @@
           </layout>
         </widget>
       </item>
-      <item row="3" column="1" colspan="1">
+      <item row="3" column="1" colspan="1" alignment="Qt::AlignTop">
         <widget class="QWidget" name="bereich3">
           <layout class="QVBoxLayout" name="bereich3Layout">
             <property name="leftMargin">
@@ -672,6 +672,22 @@
             </item>
           </layout>
         </widget>
+      </item>
+      <item row="4" column="0" colspan="2">
+        <spacer name="formularResthoehe">
+          <property name="orientation">
+            <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeType">
+            <enum>QSizePolicy::Expanding</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+            <size>
+              <width>0</width>
+              <height>0</height>
+            </size>
+          </property>
+        </spacer>
       </item>
     </layout>
   </widget>
