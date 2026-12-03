@@ -285,14 +285,14 @@
         </config>
       </editWidget>
     </field>
-    <field name="aktion">
+    <field name="syncaktion">
       <editWidget type="TextEdit">
         <config>
           <Option/>
         </config>
       </editWidget>
     </field>
-    <field name="status">
+    <field name="syncstatus">
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
@@ -304,7 +304,7 @@
         </config>
       </editWidget>
     </field>
-    <field name="objekt">
+    <field name="syncobjekt">
       <editWidget type="TextEdit">
         <config>
           <Option/>
@@ -384,10 +384,10 @@
   </fieldConfiguration>
   <attributetableconfig sortExpression="" actionWidgetStyle="dropDown" sortOrder="0">
     <columns>
-      <column type="field" width="-1" hidden="0" name="status"/>
-      <column type="field" width="-1" hidden="0" name="aktion"/>
+      <column type="field" width="-1" hidden="0" name="syncstatus"/>
+      <column type="field" width="-1" hidden="0" name="syncaktion"/>
       <column type="field" width="-1" hidden="0" name="gebnam"/>
-      <column type="field" width="-1" hidden="0" name="objekt"/>
+      <column type="field" width="-1" hidden="0" name="syncobjekt"/>
       <column type="field" width="-1" hidden="0" name="schnam"/>
       <column type="field" width="-1" hidden="0" name="hoeheob"/>
       <column type="field" width="-1" hidden="0" name="hoeheun"/>
@@ -405,28 +405,28 @@
   </attributetableconfig>
   <conditionalstyles>
     <rowstyles>
-      <style rule="status and aktion = 'hinzufügen'" background_color="#b2df8a" background_color_alpha="255" name="hinzufügen">
+      <style rule="syncstatus and syncaktion = 'hinzufügen'" background_color="#b2df8a" background_color_alpha="255" name="hinzufügen">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'ändern'" background_color="#fdbf6f" background_color_alpha="255" name="ändern">
+      <style rule="syncstatus and syncaktion = 'ändern'" background_color="#fdbf6f" background_color_alpha="255" name="ändern">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'löschen'" background_color="#fb9a99" background_color_alpha="255" name="löschen">
+      <style rule="syncstatus and syncaktion = 'löschen'" background_color="#fb9a99" background_color_alpha="255" name="löschen">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style text_color="#5500ff" name="redundant" rule="aktion = 'Bezeichnung im Bestand nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#e6d9ff">
+      <style text_color="#5500ff" name="redundant" rule="syncaktion = 'Bezeichnung im Bestand nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#e6d9ff">
         <font strikethrough="0" italic="1" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" underline="0" style=""/>
       </style>
-      <style text_color="#9500ff" name="redundant extern" rule="aktion = 'Bezeichnung extern nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#efd9ff">
+      <style text_color="#9500ff" name="redundant extern" rule="syncaktion = 'Bezeichnung extern nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#efd9ff">
         <font strikethrough="0" italic="1" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" underline="0" style=""/>
       </style>
     </rowstyles>
@@ -454,7 +454,7 @@ def my_form_open(dialog, layer, feature):
   <featformsuppress>0</featformsuppress>
   <editorlayout>uifilelayout</editorlayout>
   <editable>
-    <field name="aktion" editable="0"/>
+    <field name="syncaktion" editable="0"/>
     <field name="basisabfluss" editable="0"/>
     <field name="cn" editable="0"/>
     <field name="fliessweg" editable="0"/>
@@ -462,17 +462,17 @@ def my_form_open(dialog, layer, feature):
     <field name="hoeheob" editable="0"/>
     <field name="hoeheun" editable="0"/>
     <field name="kommentar" editable="0"/>
-    <field name="objekt" editable="0"/>
+    <field name="syncobjekt" editable="0"/>
     <field name="pk" editable="0"/>
     <field name="pk_best" editable="0"/>
     <field name="pk_ext" editable="0"/>
     <field name="regenschreiber" editable="0"/>
     <field name="schnam" editable="0"/>
-    <field name="status" editable="1"/>
+    <field name="syncstatus" editable="1"/>
     <field name="teilgebiet" editable="0"/>
   </editable>
   <labelOnTop>
-    <field name="aktion" labelOnTop="0"/>
+    <field name="syncaktion" labelOnTop="0"/>
     <field name="basisabfluss" labelOnTop="0"/>
     <field name="cn" labelOnTop="0"/>
     <field name="fliessweg" labelOnTop="0"/>
@@ -480,17 +480,17 @@ def my_form_open(dialog, layer, feature):
     <field name="hoeheob" labelOnTop="0"/>
     <field name="hoeheun" labelOnTop="0"/>
     <field name="kommentar" labelOnTop="0"/>
-    <field name="objekt" labelOnTop="0"/>
+    <field name="syncobjekt" labelOnTop="0"/>
     <field name="pk" labelOnTop="0"/>
     <field name="pk_best" labelOnTop="0"/>
     <field name="pk_ext" labelOnTop="0"/>
     <field name="regenschreiber" labelOnTop="0"/>
     <field name="schnam" labelOnTop="0"/>
-    <field name="status" labelOnTop="0"/>
+    <field name="syncstatus" labelOnTop="0"/>
     <field name="teilgebiet" labelOnTop="0"/>
   </labelOnTop>
   <reuseLastValue>
-    <field reuseLastValue="0" name="aktion"/>
+    <field reuseLastValue="0" name="syncaktion"/>
     <field reuseLastValue="0" name="basisabfluss"/>
     <field reuseLastValue="0" name="cn"/>
     <field reuseLastValue="0" name="fliessweg"/>
@@ -498,17 +498,17 @@ def my_form_open(dialog, layer, feature):
     <field reuseLastValue="0" name="hoeheob"/>
     <field reuseLastValue="0" name="hoeheun"/>
     <field reuseLastValue="0" name="kommentar"/>
-    <field reuseLastValue="0" name="objekt"/>
+    <field reuseLastValue="0" name="syncobjekt"/>
     <field reuseLastValue="0" name="pk"/>
     <field reuseLastValue="0" name="pk_best"/>
     <field reuseLastValue="0" name="pk_ext"/>
     <field reuseLastValue="0" name="regenschreiber"/>
     <field reuseLastValue="0" name="schnam"/>
-    <field reuseLastValue="0" name="status"/>
+    <field reuseLastValue="0" name="syncstatus"/>
     <field reuseLastValue="0" name="teilgebiet"/>
   </reuseLastValue>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"aktion"</previewExpression>
+  <previewExpression>"syncaktion"</previewExpression>
   <layerGeometryType>2</layerGeometryType>
 </qgis>

@@ -11,7 +11,6 @@
 #   sync_{table}_mod
 
 import textwrap
-import os
 from qkan import enums
 from qkan.database.dbfunc import DBConnection
 from qkan.utils import get_logger, QkanDbError, QkanError
@@ -139,7 +138,7 @@ def _create_yml_spatialite(db_qkan: DBConnection):
             geoattr_ex = f',\n    ex.{gobj} AS {gobj}'
             geoattr_be = f',\n    be.{gobj} AS {gobj}'
             geoattr_t  = f',\n    t.{gobj} AS {gobj}'
-            objattr = 'objekt, '
+            objattr = 'syncobjekt, '
         else:
             geoattr = ''
             geoattrs =  ''
@@ -173,9 +172,9 @@ def _create_yml_spatialite(db_qkan: DBConnection):
             pk INTEGER PRIMARY KEY,
             pk_best INTEGER,
             pk_ext INTEGER,
-            aktion TEXT,
-            status INTEGER''' + \
-        (',\n    ' if gobj is None else ',\n    objekt TEXT,\n    ') + \
+            syncaktion TEXT,
+            syncstatus INTEGER''' + \
+        (',\n    ' if gobj is None else ',\n    syncobjekt TEXT,\n    ') + \
         ',\n    '.join([f'{attr} {typ}' for attr, typ in fieldlis[:nlis] if attr != 'createdat']) + ');'
 
         # logger.debug(f'sync_create_{tabnam}:\n')
@@ -194,12 +193,12 @@ def _create_yml_spatialite(db_qkan: DBConnection):
         # ---------------------------------------------------------------------------------------------------------------------
         # Datensätze, die nur in der externen Datenbank vorkommen, Vergleich anhand Objektbezeichnung
         sqls[f'sync_{tabnam}_ext'] = f'''            INSERT INTO sync_{tabnam} (
-                pk_best, pk_ext, {objnam}, {objattr}aktion, status,
+                pk_best, pk_ext, {objnam}, {objattr}syncaktion, syncstatus,
                 {attributes}{geoattr})
             SELECT 
                 NULL AS pk_best, ex.pk AS pk_ext, ex.{objnam},''' + \
-        ("" if gobj is None else "\n    'Datensatz nicht im Bestand' AS objekt,") + f'''
-                'hinzufügen' AS aktion, :status_add AS status,      /* hinzufügen */ 
+        ("" if gobj is None else "\n    'Datensatz nicht im Bestand' AS syncobjekt,") + f'''
+                'hinzufügen' AS syncaktion, :status_add AS syncstatus,      /* hinzufügen */ 
                 ex.{attributes_ex}{geoattr_ex}
               FROM ext.{tabnam} AS ex
               LEFT JOIN main.{tabnam} AS be
@@ -209,12 +208,12 @@ def _create_yml_spatialite(db_qkan: DBConnection):
         # ---------------------------------------------------------------------------------------------------------------------
         # Datensätze, die nur in der bestehenden Datenbank vorkommen, Vergleich anhand Objektbezeichnung
         sqls[f'sync_{tabnam}_local'] = f'''                INSERT INTO sync_{tabnam} (
-                    pk_best, pk_ext, {objnam}, {objattr}aktion, status,
+                    pk_best, pk_ext, {objnam}, {objattr}syncaktion, syncstatus,
                     {attributes}{geoattr})
                 SELECT
                     be.pk AS pk_best, NULL AS pk_ext, be.{objnam},''' + \
-        ("" if gobj is None else "\n    'Datensatz extern nicht vorhanden' AS objekt,") + f'''
-                 'löschen' AS aktion, :status_del AS status,      /* löschen */
+        ("" if gobj is None else "\n    'Datensatz extern nicht vorhanden' AS syncobjekt,") + f'''
+                 'löschen' AS syncaktion, :status_del AS syncstatus,      /* löschen */
                   be.{attributes_be}{geoattr_be}
             FROM main.{tabnam} AS be
             LEFT JOIN ext.{tabnam} AS ex
@@ -224,15 +223,15 @@ def _create_yml_spatialite(db_qkan: DBConnection):
         # ---------------------------------------------------------------------------------------------------------------------
         # Datensätze mit gleichem Namen, die sich in mindestens einem Attribut unterscheiden
         sql = f'''            INSERT INTO sync_{tabnam} (
-                pk_best, pk_ext, {objnam}, {objattr}aktion, status,
+                pk_best, pk_ext, {objnam}, {objattr}syncaktion, syncstatus,
                 {attributes}{geoattr})
             SELECT
                 be.pk AS pk_best,
                 ex.pk AS pk_ext,
                 ex.{objnam},''' + \
-        ("" if gobj is None else f"\n    iif(be.{gobj} <> ex.{gobj}, printf('Geometrie geändert'), '') AS objekt,") + f'''
-                'ändern' AS aktion,
-                :status_mod AS status'''    # nosec B608 - only internal strings or: note_1
+        ("" if gobj is None else f"\n    iif(be.{gobj} <> ex.{gobj}, printf('Geometrie geändert'), '') AS syncobjekt,") + f'''
+                'ändern' AS syncaktion,
+                :status_mod AS syncstatus'''    # nosec B608 - only internal strings or: note_1
         for attr, typ in fieldlis[:nlis]:
             if attr == 'createdat':
                 pass
@@ -290,12 +289,13 @@ def _create_yml_spatialite(db_qkan: DBConnection):
                     FROM main.{tabnam}
                 )
                 INSERT INTO sync_{tabnam} (
-                    pk_best, pk_ext, {objnam}, {objattr}aktion, status,
+                    pk_best, pk_ext, {objnam}, {objattr}syncaktion, syncstatus,
                     {attributes}{geoattr})
                 SELECT
                     NULL AS pk_best, t.pk AS pk_ext, t.{objnam},'''     # nosec B608 - only internal strings or: note_1
-            sql += "" if gobj is None else "\n    '' AS objekt,"
-            sql += f'''                    'Bezeichnung extern nicht eindeutig' AS aktion, NULL AS status,
+            sql += "" if gobj is None else "\n                    '' AS syncobjekt,"
+            sql += f'''
+                    'Bezeichnung extern nicht eindeutig' AS syncaktion, NULL AS syncstatus,
                     t.{attributes_t}{geoattr_t}
                 FROM {tabnam} AS t
                 JOIN ex ON ex.{objnam} = t.{objnam}
@@ -315,12 +315,13 @@ def _create_yml_spatialite(db_qkan: DBConnection):
                 FROM ext.{tabnam}
             )
             INSERT INTO sync_{tabnam} (
-                pk_best, pk_ext, {objnam}, {objattr}aktion, status,
+                pk_best, pk_ext, {objnam}, {objattr}syncaktion, syncstatus,
                 {attributes}{geoattr})
-            SELECT
+                SELECT
                 t.pk AS pk_best, NULL AS pk_ext, t.{objnam},'''     # nosec B608 - only internal strings or: note_1
-            sql += "" if gobj is None else "\n    '' AS objekt,"
-            sql += f'''                'Bezeichnung im Bestand nicht eindeutig' AS aktion, NULL AS status,
+            sql += "" if gobj is None else "\n    '' AS syncobjekt,"
+            sql += f'''
+                'Bezeichnung im Bestand nicht eindeutig' AS syncaktion, NULL AS syncstatus,
                 t.{attributes_t}{geoattr_t}
             FROM {tabnam} AS t
             JOIN be ON be.{objnam} = t.{objnam}
@@ -335,10 +336,11 @@ def _create_yml_spatialite(db_qkan: DBConnection):
             SELECT
                 ex.{objnam}, ex.{attributes_ex}'''                      # nosec B608 - only internal strings or: note_1
         sql += "" if gobj is None else f",\n    ex.{gobj} AS {gobj}"    # nosec B608 - only internal strings
-        sql += f'''            FROM ext.{tabnam} AS ex
+        sql += f'''
+            FROM ext.{tabnam} AS ex
             JOIN sync_{tabnam} AS sy ON ex.pk = sy.pk_ext
-            WHERE sy.aktion = 'hinzufügen'
-              AND sy.status;'''                                         # nosec B608 - only internal strings
+            WHERE sy.syncaktion = 'hinzufügen'
+              AND sy.syncstatus;'''                                         # nosec B608 - only internal strings
         sqls[f'sync_{tabnam}_add'] = sql
 
         # ---------------------------------------------------------------------------------------------------------------------
@@ -347,8 +349,8 @@ def _create_yml_spatialite(db_qkan: DBConnection):
             WHERE pk IN (
                 SELECT pk_best
                 FROM sync_{tabnam}
-                WHERE aktion = 'löschen'
-                  AND status);'''   # nosec B608 - only internal strings
+                WHERE syncaktion = 'löschen'
+                  AND syncstatus);'''   # nosec B608 - only internal strings
 
         # ---------------------------------------------------------------------------------------------------------------------
         # Datensätze ändern
@@ -369,35 +371,37 @@ def _create_yml_spatialite(db_qkan: DBConnection):
             else:
                 logger.error_code(f'Fehler: {attr=}, {typ=}')
                 raise QkanError
-        sql += ("" if gobj is None else f",\n        iif(sy.objekt IS NOT NULL AND sy.objekt <> '', ex.{gobj}, be.{gobj}) AS {gobj}")
+        sql += ("" if gobj is None else f",\n        iif(sy.syncobjekt IS NOT NULL AND sy.syncobjekt <> '', ex.{gobj}, be.{gobj}) AS {gobj}")
         sql += f'''
                 FROM sync_{tabnam} AS sy
                 JOIN main.{tabnam} AS be ON be.pk = sy.pk_best
                 JOIN ext.{tabnam} AS ex ON ex.pk = sy.pk_ext
-                WHERE sy.aktion = 'ändern'
-                  AND status
+                WHERE sy.syncaktion = 'ändern'
+                  AND syncstatus
             ) AS mo
             WHERE main.{tabnam}.pk = mo.pk_best;'''
         sqls[f'sync_{tabnam}_mod'] = sql
         # ---------------------------------------------------------------------------------------------------------------------
         # Datensätze auflisten
-        sqls[f'sync_{tabnam}_prot'] = f'SELECT * FROM sync_{tabnam} WHERE status;'  # nosec B608 - only internal strings
+        sqls[f'sync_{tabnam}_prot'] = f'SELECT * FROM sync_{tabnam} WHERE syncstatus;'  # nosec B608 - only internal strings
 
     db_qkan.sqls.update(sqls)
 
     # Nur zur Kontrolle
-    with open(
-        'C:/FHAC/hoettges/Kanalprogramme/QKan/test/work/sqlite_check.yml',
-        'w',
-        encoding = 'utf-8'
-    ) as fw:
-        fw.write(f'Aktuelles Verzeichnis: {os.getcwd()}\n')
-        fw.write(f'{tables=}\n')
-        for key in db_qkan.sqls.keys():
-            fw.write(f"{key}:\n{db_qkan.sqls[key]}\n\n")
-    del fw
-
-    anz = len(db_qkan.sqls)
-    logger.debug(f"Anzahl SQLs in 'sync': {anz}")
-    for key in db_qkan.sqls['sync'].keys():
-        logger.debug(f"{key}:\n{db_qkan.sqls['sync'][key]}\n")
+    # import os
+    #
+    # with open(
+    #     'C:/FHAC/hoettges/Kanalprogramme/QKan/test/work/sqlite_check.yml',
+    #     'w',
+    #     encoding = 'utf-8'
+    # ) as fw:
+    #     fw.write(f'Aktuelles Verzeichnis: {os.getcwd()}\n')
+    #     fw.write(f'{tables=}\n')
+    #     for key in db_qkan.sqls.keys():
+    #         fw.write(f"{key}:\n{db_qkan.sqls[key]}\n\n")
+    # del fw
+    #
+    # anz = len(db_qkan.sqls)
+    # logger.debug(f"Anzahl SQLs in 'sync': {anz}")
+    # for key in db_qkan.sqls['sync'].keys():
+    #     logger.debug(f"{key}:\n{db_qkan.sqls['sync'][key]}\n")

@@ -37,8 +37,8 @@
         <rect>
          <x>0</x>
          <y>0</y>
-         <width>781</width>
-         <height>681</height>
+         <width>789</width>
+         <height>704</height>
         </rect>
        </property>
        <layout class="QGridLayout" name="gridLayout_2">
@@ -809,7 +809,7 @@ Haltungsende</string>
          </widget>
         </item>
         <item row="5" column="2" colspan="2">
-         <widget class="QLineEdit" name="objekt">
+         <widget class="QLineEdit" name="syncobjekt">
           <property name="toolTip">
            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Textbeschreibung (WKT) des Grafikobjekts&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
@@ -848,7 +848,7 @@ Haltungsende</string>
             </widget>
            </item>
            <item row="0" column="1">
-            <widget class="QLineEdit" name="aktion">
+            <widget class="QLineEdit" name="syncaktion">
              <property name="toolTip">
               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maßnahme zur Synchronisation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
              </property>
@@ -858,7 +858,7 @@ Haltungsende</string>
             </widget>
            </item>
            <item row="0" column="2">
-            <widget class="QCheckBox" name="status">
+            <widget class="QCheckBox" name="syncstatus">
              <property name="font">
               <font>
                <family>Tahoma</family>
@@ -893,7 +893,7 @@ Haltungsende</string>
      <x>0</x>
      <y>0</y>
      <width>805</width>
-     <height>27</height>
+     <height>20</height>
     </rect>
    </property>
   </widget>

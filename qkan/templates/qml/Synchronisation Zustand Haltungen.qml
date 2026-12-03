@@ -222,14 +222,14 @@
         </config>
       </editWidget>
     </field>
-    <field name="aktion">
+    <field name="syncaktion">
       <editWidget type="TextEdit">
         <config>
           <Option/>
         </config>
       </editWidget>
     </field>
-    <field name="status">
+    <field name="syncstatus">
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
@@ -241,7 +241,7 @@
         </config>
       </editWidget>
     </field>
-    <field name="objekt">
+    <field name="syncobjekt">
       <editWidget type="TextEdit">
         <config>
           <Option/>
@@ -433,10 +433,10 @@
   </fieldConfiguration>
   <attributetableconfig actionWidgetStyle="dropDown" sortOrder="0" sortExpression="">
     <columns>
-      <column width="-1" type="field" hidden="0" name="status"/>
-      <column width="-1" type="field" hidden="0" name="aktion"/>
+      <column width="-1" type="field" hidden="0" name="syncstatus"/>
+      <column width="-1" type="field" hidden="0" name="syncaktion"/>
       <column width="-1" type="field" hidden="0" name="haltnam"/>
-      <column width="-1" type="field" hidden="0" name="objekt"/>
+      <column width="-1" type="field" hidden="0" name="syncobjekt"/>
       <column width="-1" type="field" hidden="0" name="bezugspunkt"/>
       <column width="-1" type="field" hidden="0" name="schoben"/>
       <column width="-1" type="field" hidden="0" name="schunten"/>
@@ -470,28 +470,28 @@
   </attributetableconfig>
   <conditionalstyles>
     <rowstyles>
-      <style rule="status and aktion = 'hinzufügen'" background_color_alpha="255" background_color="#b2df8a" name="hinzufügen">
+      <style rule="syncstatus and syncaktion = 'hinzufügen'" background_color_alpha="255" background_color="#b2df8a" name="hinzufügen">
         <font underline="0" strikethrough="0" style="" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
         <font underline="0" strikethrough="1" style="" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'ändern'" background_color_alpha="255" background_color="#fdbf6f" name="ändern">
+      <style rule="syncstatus and syncaktion = 'ändern'" background_color_alpha="255" background_color="#fdbf6f" name="ändern">
         <font underline="0" strikethrough="0" style="" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
         <font underline="0" strikethrough="1" style="" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'löschen'" background_color_alpha="255" background_color="#fb9a99" name="löschen">
+      <style rule="syncstatus and syncaktion = 'löschen'" background_color_alpha="255" background_color="#fb9a99" name="löschen">
         <font underline="0" strikethrough="0" style="" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
         <font underline="0" strikethrough="1" style="" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="aktion = 'Bezeichnung im Bestand nicht eindeutig'" background_color_alpha="255" text_color="#5500ff" background_color="#e6d9ff" text_color_alpha="255" name="redundant">
+      <style rule="syncaktion = 'Bezeichnung im Bestand nicht eindeutig'" background_color_alpha="255" text_color="#5500ff" background_color="#e6d9ff" text_color_alpha="255" name="redundant">
         <font underline="0" strikethrough="0" style="" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" italic="1"/>
       </style>
-      <style rule="aktion = 'Bezeichnung extern nicht eindeutig'" background_color_alpha="255" text_color="#9500ff" background_color="#efd9ff" text_color_alpha="255" name="redundant extern">
+      <style rule="syncaktion = 'Bezeichnung extern nicht eindeutig'" background_color_alpha="255" text_color="#9500ff" background_color="#efd9ff" text_color_alpha="255" name="redundant extern">
         <font underline="0" strikethrough="0" style="" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" italic="1"/>
       </style>
     </rowstyles>
@@ -519,7 +519,7 @@ def my_form_open(dialog, layer, feature):
   <featformsuppress>0</featformsuppress>
   <editorlayout>uifilelayout</editorlayout>
   <editable>
-    <field editable="0" name="aktion"/>
+    <field editable="0" name="syncaktion"/>
     <field editable="0" name="auftragsbezeichnung"/>
     <field editable="0" name="baujahr"/>
     <field editable="0" name="bewertungsart"/>
@@ -535,13 +535,13 @@ def my_form_open(dialog, layer, feature):
     <field editable="0" name="max_ZB"/>
     <field editable="0" name="max_ZD"/>
     <field editable="0" name="max_ZS"/>
-    <field editable="0" name="objekt"/>
+    <field editable="0" name="syncobjekt"/>
     <field editable="0" name="pk"/>
     <field editable="0" name="pk_best"/>
     <field editable="0" name="pk_ext"/>
     <field editable="0" name="schoben"/>
     <field editable="0" name="schunten"/>
-    <field editable="1" name="status"/>
+    <field editable="1" name="syncstatus"/>
     <field editable="0" name="strasse"/>
     <field editable="0" name="untersucher"/>
     <field editable="0" name="untersuchrichtung"/>
@@ -553,7 +553,7 @@ def my_form_open(dialog, layer, feature):
     <field editable="0" name="yschun"/>
   </editable>
   <labelOnTop>
-    <field labelOnTop="0" name="aktion"/>
+    <field labelOnTop="0" name="syncaktion"/>
     <field labelOnTop="0" name="auftragsbezeichnung"/>
     <field labelOnTop="0" name="baujahr"/>
     <field labelOnTop="0" name="bewertungsart"/>
@@ -569,13 +569,13 @@ def my_form_open(dialog, layer, feature):
     <field labelOnTop="0" name="max_ZB"/>
     <field labelOnTop="0" name="max_ZD"/>
     <field labelOnTop="0" name="max_ZS"/>
-    <field labelOnTop="0" name="objekt"/>
+    <field labelOnTop="0" name="syncobjekt"/>
     <field labelOnTop="0" name="pk"/>
     <field labelOnTop="0" name="pk_best"/>
     <field labelOnTop="0" name="pk_ext"/>
     <field labelOnTop="0" name="schoben"/>
     <field labelOnTop="0" name="schunten"/>
-    <field labelOnTop="0" name="status"/>
+    <field labelOnTop="0" name="syncstatus"/>
     <field labelOnTop="0" name="strasse"/>
     <field labelOnTop="0" name="untersucher"/>
     <field labelOnTop="0" name="untersuchrichtung"/>
@@ -587,7 +587,7 @@ def my_form_open(dialog, layer, feature):
     <field labelOnTop="0" name="yschun"/>
   </labelOnTop>
   <reuseLastValue>
-    <field reuseLastValue="0" name="aktion"/>
+    <field reuseLastValue="0" name="syncaktion"/>
     <field reuseLastValue="0" name="auftragsbezeichnung"/>
     <field reuseLastValue="0" name="baujahr"/>
     <field reuseLastValue="0" name="bewertungsart"/>
@@ -603,13 +603,13 @@ def my_form_open(dialog, layer, feature):
     <field reuseLastValue="0" name="max_ZB"/>
     <field reuseLastValue="0" name="max_ZD"/>
     <field reuseLastValue="0" name="max_ZS"/>
-    <field reuseLastValue="0" name="objekt"/>
+    <field reuseLastValue="0" name="syncobjekt"/>
     <field reuseLastValue="0" name="pk"/>
     <field reuseLastValue="0" name="pk_best"/>
     <field reuseLastValue="0" name="pk_ext"/>
     <field reuseLastValue="0" name="schoben"/>
     <field reuseLastValue="0" name="schunten"/>
-    <field reuseLastValue="0" name="status"/>
+    <field reuseLastValue="0" name="syncstatus"/>
     <field reuseLastValue="0" name="strasse"/>
     <field reuseLastValue="0" name="untersucher"/>
     <field reuseLastValue="0" name="untersuchrichtung"/>

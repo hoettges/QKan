@@ -12,7 +12,7 @@ def run(dbcon: DBConnection) -> bool:
     if "station" not in dbcon.attrlist("fotos"):
         try:
             if not dbcon.alter_table(
-                tabnam="haltungen_untersucht",
+                tabnam="fotos",
                 attributes_new=[
                     "name TEXT",
                     "untersuchtag TEXT",

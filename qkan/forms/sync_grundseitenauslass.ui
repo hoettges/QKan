@@ -10,7 +10,7 @@
     <x>0</x>
     <y>0</y>
     <width>838</width>
-    <height>765</height>
+    <height>787</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -58,8 +58,8 @@
         <rect>
          <x>0</x>
          <y>0</y>
-         <width>814</width>
-         <height>688</height>
+         <width>822</width>
+         <height>733</height>
         </rect>
        </property>
        <layout class="QGridLayout" name="gridLayout_2">
@@ -778,31 +778,6 @@ Haltungsende</string>
           </property>
          </widget>
         </item>
-        <item row="5" column="0" colspan="2">
-         <widget class="QLabel" name="label_26">
-          <property name="font">
-           <font>
-            <family>Tahoma</family>
-            <pointsize>10</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string>Grafikobjekt</string>
-          </property>
-         </widget>
-        </item>
-        <item row="5" column="2" colspan="2">
-         <widget class="QLineEdit" name="objekt">
-          <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Textbeschreibung (WKT) des Grafikobjekts&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-          </property>
-          <property name="statusTip">
-           <string>Textbeschreibung des Grafikobjekts</string>
-          </property>
-         </widget>
-        </item>
         <item row="6" column="0" colspan="4">
          <widget class="QGroupBox" name="groupBox_sync">
           <property name="font">
@@ -829,7 +804,7 @@ Haltungsende</string>
             </widget>
            </item>
            <item row="0" column="1">
-            <widget class="QLineEdit" name="aktion">
+            <widget class="QLineEdit" name="syncaktion">
              <property name="toolTip">
               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maßnahme zur Synchronisation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
              </property>
@@ -860,6 +835,31 @@ Haltungsende</string>
           </layout>
          </widget>
         </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="label_26">
+          <property name="font">
+           <font>
+            <family>Tahoma</family>
+            <pointsize>10</pointsize>
+            <weight>75</weight>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Grafikobjekt</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1" colspan="3">
+         <widget class="QLineEdit" name="syncobjekt">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Textbeschreibung (WKT) des Grafikobjekts&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="statusTip">
+           <string>Textbeschreibung des Grafikobjekts</string>
+          </property>
+         </widget>
+        </item>
        </layout>
       </widget>
      </widget>
@@ -872,7 +872,7 @@ Haltungsende</string>
      <x>0</x>
      <y>0</y>
      <width>838</width>
-     <height>27</height>
+     <height>20</height>
     </rect>
    </property>
   </widget>
