@@ -88,9 +88,9 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
         self.pb_select_extdb.clicked.connect(self.select_qkan_ext)
         self.button_box.helpRequested.connect(self.click_help)
         self.cb_all.clicked.connect(self.click_all)
-        self.cb_sel_add.checked.connect(self.checked_add)
-        self.cb_sel_mod.checked.connect(self.checked_mod)
-        self.cb_sel_del.checked.connect(self.checked_del)
+        self.cb_sel_add.clicked.connect(self.clicked_add)
+        self.cb_sel_mod.clicked.connect(self.clicked_mod)
+        self.cb_sel_del.clicked.connect(self.clicked_del)
 
     def click_all(self):
         """Toggle-Funktion: Alle Tabellen zum Abgleich de-/selektieren"""
@@ -138,16 +138,16 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
             self.tf_database.setText(filename)
             self.default_dir = os.path.dirname(filename)
 
-    def checked_add(self):
+    def clicked_add(self):
         """Status für Hinzufügen auch für Standardwert übernehmen"""
         self.cb_add.setChecked(self.cb_sel_add.isChecked())
 
-    def checked_mod(self):
+    def clicked_mod(self):
         """Status für Ändern auch für Standardwert übernehmen"""
         self.cb_mod.setChecked(self.cb_sel_mod.isChecked())
 
 
-    def checked_del(self):
+    def clicked_del(self):
         """Status für Löschen auch für Standardwert übernehmen"""
         self.cb_del.setChecked(self.cb_sel_del.isChecked())
 
