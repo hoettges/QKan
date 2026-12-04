@@ -63,9 +63,15 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
 
     cb_all: QCheckBox
 
+    # Voreinstellungen für Ausführungsstatus
     cb_add: QCheckBox
     cb_mod: QCheckBox
     cb_del: QCheckBox
+
+    # Berücksichtigung bei Vergleich
+    cb_sel_add: QCheckBox
+    cb_sel_mod: QCheckBox
+    cb_sel_del: QCheckBox
 
     cb_showComparetables: QCheckBox
 
@@ -82,6 +88,9 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
         self.pb_select_extdb.clicked.connect(self.select_qkan_ext)
         self.button_box.helpRequested.connect(self.click_help)
         self.cb_all.clicked.connect(self.click_all)
+        self.cb_sel_add.clicked.connect(self.clicked_add)
+        self.cb_sel_mod.clicked.connect(self.clicked_mod)
+        self.cb_sel_del.clicked.connect(self.clicked_del)
 
     def click_all(self):
         """Toggle-Funktion: Alle Tabellen zum Abgleich de-/selektieren"""
@@ -129,6 +138,19 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
             self.tf_database.setText(filename)
             self.default_dir = os.path.dirname(filename)
 
+    def clicked_add(self):
+        """Status für Hinzufügen auch für Standardwert übernehmen"""
+        self.cb_add.setChecked(self.cb_sel_add.isChecked())
+
+    def clicked_mod(self):
+        """Status für Ändern auch für Standardwert übernehmen"""
+        self.cb_mod.setChecked(self.cb_sel_mod.isChecked())
+
+
+    def clicked_del(self):
+        """Status für Löschen auch für Standardwert übernehmen"""
+        self.cb_del.setChecked(self.cb_sel_del.isChecked())
+
     def click_help(self) -> None:
         """Reaktion auf Klick auf Help-Schaltfläche"""
 
@@ -163,6 +185,10 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
         self.cb_mod.setChecked(QKan.config.sync.check_mod)
         self.cb_del.setChecked(QKan.config.sync.check_del)
 
+        self.cb_sel_add.setChecked(QKan.config.sync.check_sel_add)
+        self.cb_sel_mod.setChecked(QKan.config.sync.check_sel_mod)
+        self.cb_sel_del.setChecked(QKan.config.sync.check_sel_del)
+
     def _save_compare_config(self):
         # Read from form and save to config
         QKan.config.database.qkan = self.tf_database.text()
@@ -189,6 +215,10 @@ class CompareDialog(_Dialog, COMPARE_CLASS):  # type: ignore
         QKan.config.sync.check_add = self.cb_add.isChecked()
         QKan.config.sync.check_mod = self.cb_mod.isChecked()
         QKan.config.sync.check_del = self.cb_del.isChecked()
+
+        QKan.config.sync.check_sel_add = self.cb_sel_add.isChecked()
+        QKan.config.sync.check_sel_mod = self.cb_sel_mod.isChecked()
+        QKan.config.sync.check_sel_del = self.cb_sel_del.isChecked()
 
         QKan.config.save()
 

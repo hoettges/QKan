@@ -168,8 +168,8 @@ class QKan:
     template_dir: str
     forms: list[str]
 
-    dbVersion = "3.4.22"  # Version der QKan-Datenbank
-    qgsVersion = "3.4.23"  # Version des Projektes und der Projektdatei. Kann höher als die der QKan-Datenbank sein
+    dbVersion = "3.4.24"  # Version der QKan-Datenbank
+    qgsVersion = "3.4.24"  # Version des Projektes und der Projektdatei. Kann höher als die der QKan-Datenbank sein
     build = "0000"
 
     # SQL-Statements werden abhängig vom Datenbanktyp und Modul geladen.

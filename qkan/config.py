@@ -260,9 +260,12 @@ class SyncConfig(ClassObject):
     check_plausi: bool = True
     ckeck_refdata: bool = True
     check_showAttrTables: bool = True
-    check_add: bool = True
-    check_mod: bool = True
-    check_del: bool = False
+    check_add: bool = True                  # Auswertung für neue,
+    check_mod: bool = True                  # ... geänderte,
+    check_del: bool = False                 # ... fehlende Datensätze
+    check_sel_add: bool = True              # Voreinstellung neue,
+    check_sel_mod: bool = True              # ... geänderte,
+    check_sel_del: bool = False             # ... fehlende Datensätze
 
     check_allow_deletions: bool = False
 

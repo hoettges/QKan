@@ -1197,6 +1197,7 @@ class QKanTools(QKanPlugin):
 
     def on_change(self):
         self.cliptext = self.clipboard.text().strip()
+        logger.info(f"Clipboard gelesen: {self.cliptext}")
         if self.cliptext == '':
             return
         text = QgsExpression.quotedValue(self.cliptext)
@@ -1205,30 +1206,32 @@ class QKanTools(QKanPlugin):
         if layer is not None and text is not None:
             layer.removeSelection()
 
-            expr = f'"Bezeichnung" = \'{text}\''
+            expr = f'"Bezeichnung" = {text}'
+            logger.info(f"In Haltungen nach Ausdruck gesucht: {expr}")
             layer.selectByExpression(expr)
             iface.mapCanvas().zoomToSelected(layer)
 
             sel = layer.selectedFeatureIds()
-            if sel is not None:
+            if sel != []:
                 return
 
         layer = QgsProject.instance().mapLayersByName('Schächte')[0]
         if layer is not None and text is not None:
             layer.removeSelection()
-            expr = f'"Schachtname" = \'{text}\''
+            expr = f'"Schachtname" = {text}'
+            logger.info(f"In Schächten nach Ausdruck gesucht: {expr}")
             layer.selectByExpression(expr)
             iface.mapCanvas().zoomToSelected(layer)
 
     def toggle_zoom_clipboard(self):
         if self.action.isChecked():
-            logger.info(f"Autozoom eingeschaltet")
+            logger.info("Autozoom eingeschaltet")
             self.clipboard = QApplication.clipboard()
             self.clipboard.dataChanged.connect(self.on_change)
         else:
             try:
                 self.clipboard.dataChanged.disconnect()
-                logger.info(f"Autozoom ausgeschaltet")
+                logger.info("Autozoom ausgeschaltet")
             except TypeError:
                 logger.error(f"{self.__class__.__name__}: Autozoom ausschalten fehlgeschlagen")
                 pass

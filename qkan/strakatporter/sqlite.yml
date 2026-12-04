@@ -1344,12 +1344,14 @@ WHERE stk.schachtnummer <> 0
 
 strakat_fotos_schaechte: "
 INSERT INTO fotos (
-name, untersuchtag,
+name, untersuchtag, kuerzel, station,
 objekt, datei, createdat
 )
 SELECT
     stk.schacht_oben                AS name,
     stb.datum                       AS untersuchtag,
+    stb.atv_kuerzel                 AS kuerzel,
+    stb.station_untersucher         AS station,
     'Schacht'                       AS objekt,
     :ordner_foto  || replace(printf('\\band%d\\', 1000000 + stb.bandnr), 'band10', 'band')
                   || stb.foto_dateiname || '.jpg'
@@ -1541,12 +1543,14 @@ GROUP BY stk.haltungsname, stk.schacht_oben, stk.schacht_unten, stb.datum, stb.u
 
 strakat_fotos_haltungen: "
 INSERT INTO fotos (
-name, untersuchtag,
+name, untersuchtag, kuerzel, station,
 objekt, datei, createdat
 )
 SELECT
     stk.haltungsname                AS name,
     stb.datum                       AS untersuchtag,
+    stb.atv_kuerzel                 AS kuerzel,
+    stb.station_untersucher         AS station,
     'Haltung'                       AS objekt,
     :ordner_foto  || replace(printf('\\band%d\\', 1000000 + stb.bandnr), 'band10', 'band')
                   || stb.foto_dateiname || '.jpg'
@@ -1771,6 +1775,8 @@ ua AS (
         sha.anschlussschun                      AS schunten,
         NULL                                    AS id, 
         stb.datum                               AS untersuchtag,
+        stb.atv_kuerzel                         AS kuerzel,
+        stb.station_untersucher                 AS station,
         :ordner_foto  || replace(printf('\\band%d\\', 1000000 + stb.bandnr), 'band10', 'band')
                       || stb.foto_dateiname || '.jpg'
                                                 AS datei
@@ -1782,15 +1788,17 @@ ua AS (
       AND (stk.zuflussnummer1 > 0 OR stk.abflussnummer1 > 0)                  /* kein Symbol */ 
 )
 INSERT INTO fotos (
-name, untersuchtag,
+name, untersuchtag, kuerzel, station,
 objekt, datei, createdat
 )
 SELECT
-    ua.untersuchleit AS name,
-    ua.untersuchtag AS untersuchtag,
-    'Anschlussleitung'              AS objekt,
-    ua.datei                        AS datei,
-    CURRENT_TIMESTAMP               AS createdat
+    ua.untersuchleit    AS name,
+    ua.untersuchtag     AS untersuchtag,
+    ua.kuerzel          AS kuerzel,
+    ua.station          AS station,
+    'Anschlussleitung'  AS objekt,
+    ua.datei            AS datei,
+    CURRENT_TIMESTAMP   AS createdat
 FROM
     ua
 GROUP BY ua.untersuchleit, ua.schoben, ua.schunten, ua.untersuchtag;"
