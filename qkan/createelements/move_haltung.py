@@ -8,7 +8,8 @@ from qgis.utils import iface
 from qgis.PyQt.QtWidgets import QMessageBox, QAction
 from qgis.gui import QgsAdvancedDigitizingDockWidget
 
-from .datenquelle import datenquelle_waehlen_direkt, layer_finden
+from qkan.inspektion.datenquelle import layer_finden
+from .datenquelle import datenquelle_des_projekts
 
 
 LOGGER = logging.getLogger(__name__)
@@ -480,11 +481,9 @@ def change_haltung():
 
     project = QgsProject.instance()
 
-    datenquelle = datenquelle_waehlen_direkt(
+    datenquelle = datenquelle_des_projekts(
         project,
         ("haltungen", "schaechte", "anschlussleitungen"),
-        iface.mainWindow(),
-        "QKan – Haltung verschieben",
         getattr(change_haltung, "_datenquelle", None)
         if getattr(change_haltung, "_active", False)
         else None,

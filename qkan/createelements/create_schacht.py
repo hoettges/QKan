@@ -6,7 +6,8 @@ from qgis.core import QgsProject
 from qgis.utils import iface, pluginDirectory
 from qgis.PyQt.QtWidgets import QMessageBox
 
-from .datenquelle import datenquelle_waehlen, layer_finden
+from qkan.inspektion.datenquelle import layer_finden
+from .datenquelle import datenquelle_des_projekts
 
 
 def create_schacht():
@@ -14,14 +15,13 @@ def create_schacht():
 
     project = QgsProject.instance()
 
-    datenquelle = datenquelle_waehlen(
+    datenquelle = datenquelle_des_projekts(
         project,
         ("schaechte",),
-        iface.mainWindow(),
-        "QKan – Schacht erstellen",
         getattr(create_schacht, "_datenquelle", None)
         if getattr(create_schacht, "_active", False)
         else None,
+        tabellen_direkt_pruefen=False,
     )
     layer = (
         layer_finden(project, "schaechte", datenquelle)
