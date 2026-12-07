@@ -1669,21 +1669,31 @@ pruefsql:
 kanalreinigung:
   reinigungsdatum:
   - "reinigungsdatum"
+  - "Datum"
   ablagerungen:
   - "ablagerungen"
+  - "Ablagerungen*"
   reinigungszeit:
   - "reinigungszeit"
+  - "Reinigungszeit"
   fahrer:
   - "fahrer"
+  - "Fahrer"
   beifahrer:
   - "beifahrer"
+  - "Beifahrer"
   haltungsnummer:
   - "haltungsnummer"
+  - "Haltungs-Nr."
   bemerkung:
   - "bemerk*"
+  - "Bemerk*"
   kontrolle:
   - "kontrolle"
+  - "Nur Kontrolle"
   haltnam:
+  - "Haltungsname"
+  - "haltnam"
   createdat:
   - "crea*da*"
   - "erst*"

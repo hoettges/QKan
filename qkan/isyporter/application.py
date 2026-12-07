@@ -48,6 +48,8 @@ class IsyPorter(QKanPlugin):
         self.import_dlg.close()
 
     def run_export(self) -> None:
+        if not self.export_dlg.prepareDialog(self.iface):
+            return
         self.export_dlg.show()
 
         # Fill dialog with current info

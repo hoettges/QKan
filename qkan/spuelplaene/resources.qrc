@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/plugins/qkan/spuelplaene" >
+        <file>res/icon_spuelplan.png</file>
+    </qresource>
+</RCC>
