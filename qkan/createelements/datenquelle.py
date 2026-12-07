@@ -8,8 +8,9 @@ from qkan.inspektion.datenquelle import (
 
 
 _BEARBEITUNGSLAYER = {
-    "schaechte": "Schächte",
-    "haltungen": "Haltungen",
+    "schaechte": ("Schächte",),
+    "haltungen": ("Haltungen",),
+    "anschlussleitungen": ("HA-Leitungen", "Anschlussleitungen"),
 }
 
 
@@ -30,10 +31,11 @@ def datenquelle_des_projekts(
 
     tabelle = tabellen[0]
     kandidaten = set()
-    for layer in projekt.mapLayersByName(_BEARBEITUNGSLAYER[tabelle]):
-        daten = layerdaten(layer)
-        if daten is not None and daten[0] == tabelle:
-            kandidaten.add(daten[1])
+    for name in _BEARBEITUNGSLAYER[tabelle]:
+        for layer in projekt.mapLayersByName(name):
+            daten = layerdaten(layer)
+            if daten is not None and daten[0] == tabelle:
+                kandidaten.add(daten[1])
 
     if bevorzugte_datenquelle is not None:
         if bevorzugte_datenquelle not in kandidaten:
