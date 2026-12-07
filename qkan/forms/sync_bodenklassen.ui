@@ -40,8 +40,8 @@
         <rect>
          <x>0</x>
          <y>0</y>
-         <width>797</width>
-         <height>472</height>
+         <width>805</width>
+         <height>495</height>
         </rect>
        </property>
        <layout class="QGridLayout" name="gridLayout_2">
@@ -451,7 +451,7 @@
             </widget>
            </item>
            <item row="0" column="1">
-            <widget class="QLineEdit" name="aktion">
+            <widget class="QLineEdit" name="syncaktion">
              <property name="toolTip">
               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maßnahme zur Synchronisation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
              </property>
@@ -461,7 +461,7 @@
             </widget>
            </item>
            <item row="0" column="2">
-            <widget class="QCheckBox" name="status">
+            <widget class="QCheckBox" name="syncstatus">
              <property name="font">
               <font>
                <family>Tahoma</family>
@@ -494,7 +494,7 @@
      <x>0</x>
      <y>0</y>
      <width>821</width>
-     <height>27</height>
+     <height>20</height>
     </rect>
    </property>
   </widget>

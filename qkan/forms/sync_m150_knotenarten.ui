@@ -67,8 +67,8 @@
         <rect>
          <x>0</x>
          <y>0</y>
-         <width>448</width>
-         <height>403</height>
+         <width>452</width>
+         <height>410</height>
         </rect>
        </property>
        <layout class="QFormLayout" name="formLayout">
@@ -300,7 +300,7 @@
          </widget>
         </item>
         <item row="12" column="1">
-         <widget class="QLineEdit" name="objekt">
+         <widget class="QLineEdit" name="syncobjekt">
           <property name="toolTip">
            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Eindeutige Bezeichnung&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
@@ -342,7 +342,7 @@
             </widget>
            </item>
            <item row="0" column="1">
-            <widget class="QLineEdit" name="aktion_2">
+            <widget class="QLineEdit" name="syncaktion">
              <property name="toolTip">
               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maßnahme zur Synchronisation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
              </property>
@@ -352,7 +352,7 @@
             </widget>
            </item>
            <item row="1" column="1">
-            <widget class="QCheckBox" name="status_2">
+            <widget class="QCheckBox" name="syncstatus">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                <horstretch>0</horstretch>

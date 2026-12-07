@@ -753,8 +753,7 @@ def loadLayer(
     elif isinstance(group, List):
         logger.debug((f"Verkettete Gruppe..."))
         if not isinstance(lpos, List):
-            logger.error((f"Fehler: Wenn typ(group)=List dann muss typ(lpos)=int, ist aber {type(lpos)}!"))
-            raise QkanAbortError
+            lpos = [lpos] * len(group)
         actGroup = layersRoot           # Start ist root
         for subgroup, pos in zip(group, lpos):
             logger.debug(f"Haupt- oder Untergruppe: {subgroup}")
@@ -770,7 +769,10 @@ def loadLayer(
                 actGroup.setExpanded(False)
             else:
                 actGroup = newGroup
-        actGroup.insertLayer(gpos, layer)
+        if gpos is None:
+            actGroup.addLayer(layer)
+        else:
+            actGroup.insertLayer(gpos, layer)
     else:
         logger.error_code(f"Fehler in der Bezeichnung beim Anlegen des Layers"
                           f" oder der Layerliste {group=}")

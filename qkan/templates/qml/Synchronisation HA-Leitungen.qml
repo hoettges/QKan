@@ -177,14 +177,14 @@
         </config>
       </editWidget>
     </field>
-    <field name="aktion" configurationFlags="None">
+    <field name="syncaktion" configurationFlags="None">
       <editWidget type="TextEdit">
         <config>
           <Option/>
         </config>
       </editWidget>
     </field>
-    <field name="status" configurationFlags="None">
+    <field name="syncstatus" configurationFlags="None">
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
@@ -196,7 +196,7 @@
         </config>
       </editWidget>
     </field>
-    <field name="objekt" configurationFlags="None">
+    <field name="syncobjekt" configurationFlags="None">
       <editWidget type="TextEdit">
         <config>
           <Option/>
@@ -378,9 +378,9 @@
     <alias name="" index="0" field="pk"/>
     <alias name="id_Bestand" index="1" field="pk_best"/>
     <alias name="id_extern" index="2" field="pk_ext"/>
-    <alias name="Maßnahme" index="3" field="aktion"/>
-    <alias name="ausführen" index="4" field="status"/>
-    <alias name="Grafikobjekt" index="5" field="objekt"/>
+    <alias name="Maßnahme" index="3" field="syncaktion"/>
+    <alias name="ausführen" index="4" field="syncstatus"/>
+    <alias name="Grafikobjekt" index="5" field="syncobjekt"/>
     <alias name="Bezeichnung" index="6" field="leitnam"/>
     <alias name="Anfangsschacht" index="7" field="schoben"/>
     <alias name="Endschacht" index="8" field="schunten"/>
@@ -416,9 +416,9 @@
     <default applyOnUpdate="0" expression="" field="pk"/>
     <default applyOnUpdate="0" expression="" field="pk_best"/>
     <default applyOnUpdate="0" expression="" field="pk_ext"/>
-    <default applyOnUpdate="0" expression="" field="aktion"/>
-    <default applyOnUpdate="0" expression="" field="status"/>
-    <default applyOnUpdate="0" expression="" field="objekt"/>
+    <default applyOnUpdate="0" expression="" field="syncaktion"/>
+    <default applyOnUpdate="0" expression="" field="syncstatus"/>
+    <default applyOnUpdate="0" expression="" field="syncobjekt"/>
     <default applyOnUpdate="0" expression="" field="leitnam"/>
     <default applyOnUpdate="0" expression="" field="schoben"/>
     <default applyOnUpdate="0" expression="" field="schunten"/>
@@ -447,9 +447,9 @@
     <constraint unique_strength="1" constraints="3" notnull_strength="1" field="pk" exp_strength="0"/>
     <constraint unique_strength="0" constraints="0" notnull_strength="0" field="pk_best" exp_strength="0"/>
     <constraint unique_strength="0" constraints="0" notnull_strength="0" field="pk_ext" exp_strength="0"/>
-    <constraint unique_strength="0" constraints="0" notnull_strength="0" field="aktion" exp_strength="0"/>
-    <constraint unique_strength="0" constraints="0" notnull_strength="0" field="status" exp_strength="0"/>
-    <constraint unique_strength="0" constraints="0" notnull_strength="0" field="objekt" exp_strength="0"/>
+    <constraint unique_strength="0" constraints="0" notnull_strength="0" field="syncaktion" exp_strength="0"/>
+    <constraint unique_strength="0" constraints="0" notnull_strength="0" field="syncstatus" exp_strength="0"/>
+    <constraint unique_strength="0" constraints="0" notnull_strength="0" field="syncobjekt" exp_strength="0"/>
     <constraint unique_strength="0" constraints="0" notnull_strength="0" field="leitnam" exp_strength="0"/>
     <constraint unique_strength="0" constraints="0" notnull_strength="0" field="schoben" exp_strength="0"/>
     <constraint unique_strength="0" constraints="0" notnull_strength="0" field="schunten" exp_strength="0"/>
@@ -478,9 +478,9 @@
     <constraint exp="" field="pk" desc=""/>
     <constraint exp="" field="pk_best" desc=""/>
     <constraint exp="" field="pk_ext" desc=""/>
-    <constraint exp="" field="aktion" desc=""/>
-    <constraint exp="" field="status" desc=""/>
-    <constraint exp="" field="objekt" desc=""/>
+    <constraint exp="" field="syncaktion" desc=""/>
+    <constraint exp="" field="syncstatus" desc=""/>
+    <constraint exp="" field="syncobjekt" desc=""/>
     <constraint exp="" field="leitnam" desc=""/>
     <constraint exp="" field="schoben" desc=""/>
     <constraint exp="" field="schunten" desc=""/>
@@ -511,10 +511,10 @@
   </attributeactions>
   <attributetableconfig sortExpression="" actionWidgetStyle="dropDown" sortOrder="0">
     <columns>
-      <column name="status" hidden="0" width="-1" type="field"/>
-      <column name="aktion" hidden="0" width="-1" type="field"/>
+      <column name="syncstatus" hidden="0" width="-1" type="field"/>
+      <column name="syncaktion" hidden="0" width="-1" type="field"/>
       <column name="leitnam" hidden="0" width="-1" type="field"/>
-      <column name="objekt" hidden="0" width="-1" type="field"/>
+      <column name="syncobjekt" hidden="0" width="-1" type="field"/>
       <column name="schoben" hidden="0" width="-1" type="field"/>
       <column name="schunten" hidden="0" width="-1" type="field"/>
       <column name="hoehe" hidden="0" width="-1" type="field"/>
@@ -545,28 +545,28 @@
   </attributetableconfig>
   <conditionalstyles>
     <rowstyles>
-      <style rule="status and aktion = 'hinzufügen'" background_color="#b2df8a" background_color_alpha="255" name="hinzufügen">
+      <style rule="syncstatus and syncaktion = 'hinzufügen'" background_color="#b2df8a" background_color_alpha="255" name="hinzufügen">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'ändern'" background_color="#fdbf6f" background_color_alpha="255" name="ändern">
+      <style rule="syncstatus and syncaktion = 'ändern'" background_color="#fdbf6f" background_color_alpha="255" name="ändern">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'löschen'" background_color="#fb9a99" background_color_alpha="255" name="löschen">
+      <style rule="syncstatus and syncaktion = 'löschen'" background_color="#fb9a99" background_color_alpha="255" name="löschen">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style text_color="#5500ff" name="redundant" rule="aktion = 'Bezeichnung im Bestand nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#e6d9ff">
+      <style text_color="#5500ff" name="redundant" rule="syncaktion = 'Bezeichnung im Bestand nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#e6d9ff">
         <font strikethrough="0" italic="1" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" underline="0" style=""/>
       </style>
-      <style text_color="#9500ff" name="redundant extern" rule="aktion = 'Bezeichnung extern nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#efd9ff">
+      <style text_color="#9500ff" name="redundant extern" rule="syncaktion = 'Bezeichnung extern nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#efd9ff">
         <font strikethrough="0" italic="1" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" underline="0" style=""/>
       </style>
     </rowstyles>
@@ -594,7 +594,7 @@ def my_form_open(dialog, layer, feature):
   <featformsuppress>0</featformsuppress>
   <editorlayout>uifilelayout</editorlayout>
   <editable>
-    <field name="aktion" editable="0"/>
+    <field name="syncaktion" editable="0"/>
     <field name="anschlusstyp" editable="0"/>
     <field name="aussendurchmesser" editable="0"/>
     <field name="baujahr" editable="0"/>
@@ -612,7 +612,7 @@ def my_form_open(dialog, layer, feature):
     <field name="laenge" editable="0"/>
     <field name="leitnam" editable="0"/>
     <field name="material" editable="0"/>
-    <field name="objekt" editable="0"/>
+    <field name="syncobjekt" editable="0"/>
     <field name="pk" editable="0"/>
     <field name="pk_best" editable="0"/>
     <field name="pk_ext" editable="0"/>
@@ -625,13 +625,13 @@ def my_form_open(dialog, layer, feature):
     <field name="simstatus" editable="0"/>
     <field name="sohleoben" editable="0"/>
     <field name="sohleunten" editable="0"/>
-    <field name="status" editable="1"/>
+    <field name="syncstatus" editable="1"/>
     <field name="strasse" editable="0"/>
     <field name="teilgebiet" editable="0"/>
     <field name="transport" editable="0"/>
   </editable>
   <labelOnTop>
-    <field name="aktion" labelOnTop="0"/>
+    <field name="syncaktion" labelOnTop="0"/>
     <field name="anschlusstyp" labelOnTop="0"/>
     <field name="aussendurchmesser" labelOnTop="0"/>
     <field name="baujahr" labelOnTop="0"/>
@@ -649,7 +649,7 @@ def my_form_open(dialog, layer, feature):
     <field name="laenge" labelOnTop="0"/>
     <field name="leitnam" labelOnTop="0"/>
     <field name="material" labelOnTop="0"/>
-    <field name="objekt" labelOnTop="0"/>
+    <field name="syncobjekt" labelOnTop="0"/>
     <field name="pk" labelOnTop="0"/>
     <field name="pk_best" labelOnTop="0"/>
     <field name="pk_ext" labelOnTop="0"/>
@@ -662,13 +662,13 @@ def my_form_open(dialog, layer, feature):
     <field name="simstatus" labelOnTop="0"/>
     <field name="sohleoben" labelOnTop="0"/>
     <field name="sohleunten" labelOnTop="0"/>
-    <field name="status" labelOnTop="0"/>
+    <field name="syncstatus" labelOnTop="0"/>
     <field name="strasse" labelOnTop="0"/>
     <field name="teilgebiet" labelOnTop="0"/>
     <field name="transport" labelOnTop="0"/>
   </labelOnTop>
   <reuseLastValue>
-    <field name="aktion" reuseLastValue="0"/>
+    <field name="syncaktion" reuseLastValue="0"/>
     <field name="anschlusstyp" reuseLastValue="0"/>
     <field name="aussendurchmesser" reuseLastValue="0"/>
     <field name="baujahr" reuseLastValue="0"/>
@@ -686,7 +686,7 @@ def my_form_open(dialog, layer, feature):
     <field name="laenge" reuseLastValue="0"/>
     <field name="leitnam" reuseLastValue="0"/>
     <field name="material" reuseLastValue="0"/>
-    <field name="objekt" reuseLastValue="0"/>
+    <field name="syncobjekt" reuseLastValue="0"/>
     <field name="pk" reuseLastValue="0"/>
     <field name="pk_best" reuseLastValue="0"/>
     <field name="pk_ext" reuseLastValue="0"/>
@@ -699,7 +699,7 @@ def my_form_open(dialog, layer, feature):
     <field name="simstatus" reuseLastValue="0"/>
     <field name="sohleoben" reuseLastValue="0"/>
     <field name="sohleunten" reuseLastValue="0"/>
-    <field name="status" reuseLastValue="0"/>
+    <field name="syncstatus" reuseLastValue="0"/>
     <field name="strasse" reuseLastValue="0"/>
     <field name="teilgebiet" reuseLastValue="0"/>
     <field name="transport" reuseLastValue="0"/>

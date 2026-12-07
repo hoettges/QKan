@@ -236,14 +236,14 @@
         </config>
       </editWidget>
     </field>
-    <field name="aktion">
+    <field name="syncaktion">
       <editWidget type="">
         <config>
           <Option/>
         </config>
       </editWidget>
     </field>
-    <field name="status">
+    <field name="syncstatus">
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
@@ -255,7 +255,7 @@
         </config>
       </editWidget>
     </field>
-    <field name="objekt">
+    <field name="syncobjekt">
       <editWidget type="">
         <config>
           <Option/>
@@ -335,10 +335,10 @@
   </fieldConfiguration>
   <attributetableconfig actionWidgetStyle="dropDown" sortExpression="" sortOrder="0">
     <columns>
-      <column type="field" name="status" hidden="0" width="-1"/>
-      <column type="field" name="aktion" hidden="0" width="-1"/>
+      <column type="field" name="syncstatus" hidden="0" width="-1"/>
+      <column type="field" name="syncaktion" hidden="0" width="-1"/>
       <column type="field" name="flnam" hidden="0" width="-1"/>
-      <column type="field" name="objekt" hidden="0" width="-1"/>
+      <column type="field" name="syncobjekt" hidden="0" width="-1"/>
       <column type="field" name="haltnam" hidden="0" width="-1"/>
       <column type="field" name="schnam" hidden="0" width="-1"/>
       <column type="field" name="neigkl" hidden="0" width="-1"/>
@@ -357,28 +357,28 @@
   </attributetableconfig>
   <conditionalstyles>
     <rowstyles>
-      <style background_color="#b2df8a" rule="status and aktion = 'hinzuf�gen'" name="hinzuf�gen" background_color_alpha="255">
+      <style background_color="#b2df8a" rule="syncstatus and syncaktion = 'hinzuf�gen'" name="hinzuf�gen" background_color_alpha="255">
         <font bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0" underline="0" strikethrough="0" style=""/>
       </style>
-      <style text_color_alpha="255" text_color="#33a02c" rule="not status and aktion = 'hinzuf�gen'" name="hinzuf�gen nicht ausf�hren">
+      <style text_color_alpha="255" text_color="#33a02c" rule="not syncstatus and syncaktion = 'hinzuf�gen'" name="hinzuf�gen nicht ausf�hren">
         <font bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,1,0,1,0,0" italic="1" underline="0" strikethrough="1" style=""/>
       </style>
-      <style background_color="#fdbf6f" rule="status and aktion = '�ndern'" name="�ndern" background_color_alpha="255">
+      <style background_color="#fdbf6f" rule="syncstatus and syncaktion = '�ndern'" name="�ndern" background_color_alpha="255">
         <font bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0" underline="0" strikethrough="0" style=""/>
       </style>
-      <style text_color_alpha="255" text_color="#ff7f00" rule="not status and aktion = '�ndern'" name="�ndern nicht ausf�hren">
+      <style text_color_alpha="255" text_color="#ff7f00" rule="not syncstatus and syncaktion = '�ndern'" name="�ndern nicht ausf�hren">
         <font bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1" underline="0" strikethrough="1" style=""/>
       </style>
-      <style background_color="#fb9a99" rule="status and aktion = 'l�schen'" name="l�schen" background_color_alpha="255">
+      <style background_color="#fb9a99" rule="syncstatus and syncaktion = 'l�schen'" name="l�schen" background_color_alpha="255">
         <font bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0" underline="0" strikethrough="0" style=""/>
       </style>
-      <style text_color_alpha="255" text_color="#e31a1c" rule="not status and aktion = 'l�schen'" name="l�schen nicht ausf�hren">
+      <style text_color_alpha="255" text_color="#e31a1c" rule="not syncstatus and syncaktion = 'l�schen'" name="l�schen nicht ausf�hren">
         <font bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1" underline="0" strikethrough="1" style=""/>
       </style>
-      <style background_color="#e6d9ff" text_color_alpha="255" text_color="#5500ff" rule="aktion = 'Bezeichnung im Bestand nicht eindeutig'" name="redundant" background_color_alpha="255">
+      <style background_color="#e6d9ff" text_color_alpha="255" text_color="#5500ff" rule="syncaktion = 'Bezeichnung im Bestand nicht eindeutig'" name="redundant" background_color_alpha="255">
         <font bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" italic="1" underline="0" strikethrough="0" style=""/>
       </style>
-      <style background_color="#efd9ff" text_color_alpha="255" text_color="#9500ff" rule="aktion = 'Bezeichnung extern nicht eindeutig'" name="redundant extern" background_color_alpha="255">
+      <style background_color="#efd9ff" text_color_alpha="255" text_color="#9500ff" rule="syncaktion = 'Bezeichnung extern nicht eindeutig'" name="redundant extern" background_color_alpha="255">
         <font bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" italic="1" underline="0" strikethrough="0" style=""/>
       </style>
     </rowstyles>
@@ -392,10 +392,10 @@
   <featformsuppress>0</featformsuppress>
   <editorlayout>uifilelayout</editorlayout>
   <editable>
-    <field name="status" editable="1"/>
-    <field name="aktion" editable="0"/>
+    <field name="syncstatus" editable="1"/>
+    <field name="syncaktion" editable="0"/>
     <field name="flnam" editable="0"/>
-    <field name="objekt" editable="0"/>
+    <field name="syncobjekt" editable="0"/>
     <field name="haltnam" editable="0"/>
     <field name="schnam" editable="0"/>
     <field name="neigkl" editable="0"/>

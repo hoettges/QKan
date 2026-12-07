@@ -207,7 +207,7 @@
   <customproperties>
     <Option type="Map">
       <Option name="dualview/previewExpressions" type="List">
-        <Option value="&quot;aktion&quot;" type="QString"/>
+        <Option value="&quot;syncaktion&quot;" type="QString"/>
       </Option>
       <Option name="embeddedWidgets/count" value="0" type="int"/>
       <Option name="variableNames"/>
@@ -240,14 +240,14 @@
         </config>
       </editWidget>
     </field>
-    <field name="aktion" configurationFlags="NoFlag">
+    <field name="syncaktion" configurationFlags="NoFlag">
       <editWidget type="TextEdit">
         <config>
           <Option/>
         </config>
       </editWidget>
     </field>
-    <field name="status" configurationFlags="NoFlag">
+    <field name="syncstatus" configurationFlags="NoFlag">
       <editWidget type="CheckBox">
         <config>
           <Option type="Map">
@@ -259,7 +259,7 @@
         </config>
       </editWidget>
     </field>
-    <field name="objekt" configurationFlags="NoFlag">
+    <field name="syncobjekt" configurationFlags="NoFlag">
       <editWidget type="TextEdit">
         <config>
           <Option/>
@@ -285,9 +285,9 @@
     <alias name="" field="pk" index="0"/>
     <alias name="" field="pk_best" index="1"/>
     <alias name="" field="pk_ext" index="2"/>
-    <alias name="" field="aktion" index="3"/>
-    <alias name="" field="status" index="4"/>
-    <alias name="" field="objekt" index="5"/>
+    <alias name="" field="syncaktion" index="3"/>
+    <alias name="" field="syncstatus" index="4"/>
+    <alias name="" field="syncobjekt" index="5"/>
     <alias name="" field="gebnam" index="6"/>
     <alias name="" field="schnam" index="7"/>
   </aliases>
@@ -295,9 +295,9 @@
     <policy policy="Duplicate" field="pk"/>
     <policy policy="Duplicate" field="pk_best"/>
     <policy policy="Duplicate" field="pk_ext"/>
-    <policy policy="Duplicate" field="aktion"/>
-    <policy policy="Duplicate" field="status"/>
-    <policy policy="Duplicate" field="objekt"/>
+    <policy policy="Duplicate" field="syncaktion"/>
+    <policy policy="Duplicate" field="syncstatus"/>
+    <policy policy="Duplicate" field="syncobjekt"/>
     <policy policy="Duplicate" field="gebnam"/>
     <policy policy="Duplicate" field="schnam"/>
   </splitPolicies>
@@ -305,9 +305,9 @@
     <policy policy="Duplicate" field="pk"/>
     <policy policy="Duplicate" field="pk_best"/>
     <policy policy="Duplicate" field="pk_ext"/>
-    <policy policy="Duplicate" field="aktion"/>
-    <policy policy="Duplicate" field="status"/>
-    <policy policy="Duplicate" field="objekt"/>
+    <policy policy="Duplicate" field="syncaktion"/>
+    <policy policy="Duplicate" field="syncstatus"/>
+    <policy policy="Duplicate" field="syncobjekt"/>
     <policy policy="Duplicate" field="gebnam"/>
     <policy policy="Duplicate" field="schnam"/>
   </duplicatePolicies>
@@ -315,9 +315,9 @@
     <default applyOnUpdate="0" expression="" field="pk"/>
     <default applyOnUpdate="0" expression="" field="pk_best"/>
     <default applyOnUpdate="0" expression="" field="pk_ext"/>
-    <default applyOnUpdate="0" expression="" field="aktion"/>
-    <default applyOnUpdate="0" expression="" field="status"/>
-    <default applyOnUpdate="0" expression="" field="objekt"/>
+    <default applyOnUpdate="0" expression="" field="syncaktion"/>
+    <default applyOnUpdate="0" expression="" field="syncstatus"/>
+    <default applyOnUpdate="0" expression="" field="syncobjekt"/>
     <default applyOnUpdate="0" expression="" field="gebnam"/>
     <default applyOnUpdate="0" expression="" field="schnam"/>
   </defaults>
@@ -325,9 +325,9 @@
     <constraint exp_strength="0" field="pk" constraints="3" unique_strength="1" notnull_strength="1"/>
     <constraint exp_strength="0" field="pk_best" constraints="0" unique_strength="0" notnull_strength="0"/>
     <constraint exp_strength="0" field="pk_ext" constraints="0" unique_strength="0" notnull_strength="0"/>
-    <constraint exp_strength="0" field="aktion" constraints="0" unique_strength="0" notnull_strength="0"/>
-    <constraint exp_strength="0" field="status" constraints="0" unique_strength="0" notnull_strength="0"/>
-    <constraint exp_strength="0" field="objekt" constraints="0" unique_strength="0" notnull_strength="0"/>
+    <constraint exp_strength="0" field="syncaktion" constraints="0" unique_strength="0" notnull_strength="0"/>
+    <constraint exp_strength="0" field="syncstatus" constraints="0" unique_strength="0" notnull_strength="0"/>
+    <constraint exp_strength="0" field="syncobjekt" constraints="0" unique_strength="0" notnull_strength="0"/>
     <constraint exp_strength="0" field="gebnam" constraints="0" unique_strength="0" notnull_strength="0"/>
     <constraint exp_strength="0" field="schnam" constraints="0" unique_strength="0" notnull_strength="0"/>
   </constraints>
@@ -335,19 +335,19 @@
     <constraint exp="" desc="" field="pk"/>
     <constraint exp="" desc="" field="pk_best"/>
     <constraint exp="" desc="" field="pk_ext"/>
-    <constraint exp="" desc="" field="aktion"/>
-    <constraint exp="" desc="" field="status"/>
-    <constraint exp="" desc="" field="objekt"/>
+    <constraint exp="" desc="" field="syncaktion"/>
+    <constraint exp="" desc="" field="syncstatus"/>
+    <constraint exp="" desc="" field="syncobjekt"/>
     <constraint exp="" desc="" field="gebnam"/>
     <constraint exp="" desc="" field="schnam"/>
   </constraintExpressions>
   <expressionfields/>
   <attributetableconfig sortOrder="0" actionWidgetStyle="dropDown" sortExpression="">
     <columns>
-      <column width="-1" name="status" type="field" hidden="0"/>
-      <column width="-1" name="aktion" type="field" hidden="0"/>
+      <column width="-1" name="syncstatus" type="field" hidden="0"/>
+      <column width="-1" name="syncaktion" type="field" hidden="0"/>
       <column width="-1" name="gebnam" type="field" hidden="0"/>
-      <column width="-1" name="objekt" type="field" hidden="0"/>
+      <column width="-1" name="syncobjekt" type="field" hidden="0"/>
       <column width="-1" name="schnam" type="field" hidden="0"/>
       <column width="-1" name="pk" type="field" hidden="0"/>
       <column width="-1" name="pk_best" type="field" hidden="0"/>
@@ -357,28 +357,28 @@
   </attributetableconfig>
   <conditionalstyles>
     <rowstyles>
-      <style rule="status and aktion = 'hinzufügen'" background_color="#b2df8a" background_color_alpha="255" name="hinzufügen">
+      <style rule="syncstatus and syncaktion = 'hinzufügen'" background_color="#b2df8a" background_color_alpha="255" name="hinzufügen">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'hinzufügen'" text_color="#33a02c" text_color_alpha="255" name="hinzufügen nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'ändern'" background_color="#fdbf6f" background_color_alpha="255" name="ändern">
+      <style rule="syncstatus and syncaktion = 'ändern'" background_color="#fdbf6f" background_color_alpha="255" name="ändern">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'ändern'" text_color="#ff7f00" text_color_alpha="255" name="ändern nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style rule="status and aktion = 'löschen'" background_color="#fb9a99" background_color_alpha="255" name="löschen">
+      <style rule="syncstatus and syncaktion = 'löschen'" background_color="#fb9a99" background_color_alpha="255" name="löschen">
         <font strikethrough="0" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.25,-1,5,50,0,0,0,0,0" italic="0"/>
       </style>
-      <style rule="not status and aktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
+      <style rule="not syncstatus and syncaktion = 'löschen'" text_color="#e31a1c" text_color_alpha="255" name="löschen nicht ausführen">
         <font strikethrough="1" style="" underline="0" bold="0" description="MS Shell Dlg 2,8.3,-1,5,50,1,0,1,0,0" italic="1"/>
       </style>
-      <style text_color="#5500ff" name="redundant" rule="aktion = 'Bezeichnung im Bestand nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#e6d9ff">
+      <style text_color="#5500ff" name="redundant" rule="syncaktion = 'Bezeichnung im Bestand nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#e6d9ff">
         <font strikethrough="0" italic="1" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" underline="0" style=""/>
       </style>
-      <style text_color="#9500ff" name="redundant extern" rule="aktion = 'Bezeichnung extern nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#efd9ff">
+      <style text_color="#9500ff" name="redundant extern" rule="syncaktion = 'Bezeichnung extern nicht eindeutig'" text_color_alpha="255" background_color_alpha="255" background_color="#efd9ff">
         <font strikethrough="0" italic="1" bold="1" description="MS Shell Dlg 2,8.3,-1,5,75,1,0,0,0,0" underline="0" style=""/>
       </style>
     </rowstyles>
@@ -406,38 +406,38 @@ def my_form_open(dialog, layer, feature):
   <featformsuppress>0</featformsuppress>
   <editorlayout>uifilelayout</editorlayout>
   <editable>
-    <field editable="0" name="aktion"/>
+    <field editable="0" name="syncaktion"/>
     <field editable="0" name="gebnam"/>
-    <field editable="0" name="objekt"/>
+    <field editable="0" name="syncobjekt"/>
     <field editable="0" name="pk"/>
     <field editable="0" name="pk_best"/>
     <field editable="0" name="pk_ext"/>
     <field editable="0" name="schnam"/>
-    <field editable="1" name="status"/>
+    <field editable="1" name="syncstatus"/>
   </editable>
   <labelOnTop>
-    <field name="aktion" labelOnTop="0"/>
+    <field name="syncaktion" labelOnTop="0"/>
     <field name="gebnam" labelOnTop="0"/>
-    <field name="objekt" labelOnTop="0"/>
+    <field name="syncobjekt" labelOnTop="0"/>
     <field name="pk" labelOnTop="0"/>
     <field name="pk_best" labelOnTop="0"/>
     <field name="pk_ext" labelOnTop="0"/>
     <field name="schnam" labelOnTop="0"/>
-    <field name="status" labelOnTop="0"/>
+    <field name="syncstatus" labelOnTop="0"/>
   </labelOnTop>
   <reuseLastValue>
-    <field name="aktion" reuseLastValue="0"/>
+    <field name="syncaktion" reuseLastValue="0"/>
     <field name="gebnam" reuseLastValue="0"/>
-    <field name="objekt" reuseLastValue="0"/>
+    <field name="syncobjekt" reuseLastValue="0"/>
     <field name="pk" reuseLastValue="0"/>
     <field name="pk_best" reuseLastValue="0"/>
     <field name="pk_ext" reuseLastValue="0"/>
     <field name="schnam" reuseLastValue="0"/>
-    <field name="status" reuseLastValue="0"/>
+    <field name="syncstatus" reuseLastValue="0"/>
   </reuseLastValue>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"aktion"</previewExpression>
+  <previewExpression>"syncaktion"</previewExpression>
   <mapTip enabled="1"></mapTip>
   <layerGeometryType>1</layerGeometryType>
 </qgis>

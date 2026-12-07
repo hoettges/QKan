@@ -67,7 +67,7 @@ class LAYERBEZ(enum.Enum):
     AUSLAESSE           = "Auslässe"
     SPEICHER            = "Speicher"
     KNOTENTYP           = "Knotentyp"
-    GEOMETRIEN          = "Geometrien"
+    GEOMETRIEN          = "Schachtgeometrien"
     HALTUNGEN           = "Haltungen"
     HA_LEITUNGEN        = "HA-Leitungen"
     HA_SCHAECHTE        = "HA-Schächte"

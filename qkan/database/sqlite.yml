@@ -1118,8 +1118,10 @@ CREATE TABLE IF NOT EXISTS fotos (
     pk INTEGER PRIMARY KEY, 
     name TEXT, 
     untersuchtag TEXT,
-    objekt TEXT,
-    datei TEXT,
+    kuerzel TEXT,
+    station REAL,
+    objekt TEXT,            /* Auswahl... Schacht, Haltung, Anschlussleitung */
+    datei TEXT,             /* relativ zu Rootpath */
     createdat TEXT DEFAULT CURRENT_TIMESTAMP);"
 
 database_create_videos: "
