@@ -403,5 +403,3 @@ def _create_yml_spatialite(db_qkan: DBConnection):
     #
     # anz = len(db_qkan.sqls)
     # logger.debug(f"Anzahl SQLs in 'sync': {anz}")
-    # for key in db_qkan.sqls['sync'].keys():
-    #     logger.debug(f"{key}:\n{db_qkan.sqls['sync'][key]}\n")

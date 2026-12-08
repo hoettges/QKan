@@ -27,6 +27,11 @@ class CompareTask:
 
         progress_bar.setValue(20)
 
+        sel_add = QKan.config.sync.check_sel_add
+        sel_mod = QKan.config.sync.check_sel_mod
+        sel_del = QKan.config.sync.check_sel_del
+
+
         with DBConnection() as db_qkan:
 
             # SQL-Statements für dieses Modul laden
@@ -352,12 +357,11 @@ class CompareTask:
                             logger.error_code(f'SQL-Fehler: {sqlnam=}, {tabnam=}')
 
             # 3. Vergleich ausführen
-                    sqlnames = [
                         # f'sync_reset_{tabnam}',
-                        f'sync_{tabnam}_ext',
-                        f'sync_{tabnam}_local',
-                        f'sync_{tabnam}_dif',
-                    ]
+                    sqlnames = \
+                        ([f'sync_{tabnam}_ext'] if sel_add else []) + \
+                        ([f'sync_{tabnam}_dif'] if sel_mod else []) + \
+                        ([f'sync_{tabnam}_local'] if sel_del else [])
                     if tabnam not in enums.SyncTables.TABLES_UNTERSUCH.value:
                         sqlnames += [
                             f'sync_{tabnam}_be_redundant',
