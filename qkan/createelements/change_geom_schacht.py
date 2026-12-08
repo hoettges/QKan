@@ -1,6 +1,6 @@
 """Erfasst oder ändert den Umriss eines vorhandenen Schachtdatensatzes."""
 
-from math import hypot
+from math import hypot, isfinite
 from pathlib import Path
 
 from qgis.PyQt import sip
@@ -10,7 +10,7 @@ from qgis.PyQt.QtWidgets import QInputDialog, QMessageBox
 from qgis.core import (
     Qgis, QgsDataSourceUri, QgsEditFormConfig, QgsExpression,
     QgsFeatureRequest, QgsGeometry, QgsPointXY, QgsProject,
-    QgsRectangle, QgsWkbTypes, NULL,
+    QgsRectangle, QgsVectorLayer, QgsWkbTypes, NULL,
 )
 from qgis.gui import QgsMapToolAdvancedDigitizing, QgsRubberBand
 from qgis.utils import iface
@@ -26,11 +26,16 @@ def warnung(text):
 
 
 def modus_waehlen():
+    optionen = {
+        "Geometrie anlegen": "anlegen",
+        "Geometrie ändern": "aendern",
+        "Geometrie aus Zwischenablage übernehmen": "zwischenablage",
+    }
     modus, ok = QInputDialog.getItem(
         iface.mainWindow(), TITEL, "Was möchtest du durchführen?",
-        ["Geometrie anlegen", "Geometrie ändern"], 0, False,
+        list(optionen), 0, False,
     )
-    return (modus == "Geometrie anlegen") if ok else None
+    return optionen[modus] if ok else None
 
 
 def _spalte(layer):
@@ -114,6 +119,36 @@ def _linie_gueltig(linie, geschlossen):
             and all(a != b for a, b in zip(linie, linie[1:])))
 
 
+def _zwischenablage_linien(ziel_crs):
+    """QGIS-Objekte über die native Zwischenablage in Zielkoordinaten lesen."""
+    if not ziel_crs.isValid():
+        raise ValueError("Das Koordinatensystem des Geometrielayers ist ungültig.")
+    # Kein Projektlayer und keine Zielfelder: Fremdattribute werden nicht übernommen.
+    # QGIS übernimmt bei intern kopierten Objekten die CRS-Transformation.
+    puffer = QgsVectorLayer("MultiLineString", "QKan Zwischenablage", "memory")
+    puffer.setCrs(ziel_crs)
+    if not puffer.isValid() or not puffer.startEditing():
+        raise ValueError("Die Zwischenablage konnte nicht vorbereitet werden.")
+    try:
+        iface.pasteFromClipboard(puffer)
+        objekte = list(puffer.getFeatures())
+        if len(objekte) != 1:
+            raise ValueError("Bitte genau ein Linienobjekt in QGIS auswählen und mit Strg+C kopieren.")
+        geom = objekte[0].geometry()
+        if geom.isNull() or geom.isEmpty() or geom.wkbType() != QgsWkbTypes.MultiLineString:
+            raise ValueError("Die Zwischenablage enthält keinen übernehmbaren Linienumriss.")
+        teile = geom.asMultiPolyline()
+        if not teile or any(
+            not _linie_gueltig(linie, _geschlossen(linie))
+            or any(not isfinite(p.x()) or not isfinite(p.y()) for p in linie)
+            for linie in teile
+        ):
+            raise ValueError("Die kopierte Geometrie enthält ungültige Linienteile.")
+        return teile
+    finally:
+        puffer.rollBack()
+
+
 def _punkt_versetzen(linie, index, ziel):
     """Bei einem geschlossenen Umriss Anfang und Ende zusammen halten."""
     neu = list(linie)
@@ -142,7 +177,7 @@ def _punkt_entfernen(linie, index):
 class SchachtgeometrieBearbeiten(QgsMapToolAdvancedDigitizing):
     """Bearbeitet eine Vorschau; erst Abschluss ändert den existierenden Datensatz."""
 
-    def __init__(self, punkte, umrisse, anlegen):
+    def __init__(self, punkte, umrisse, modus):
         canvas = iface.mapCanvas()
         super().__init__(canvas, iface.cadDockWidget())
         self.setAdvancedDigitizingAllowed(True)
@@ -152,7 +187,8 @@ class SchachtgeometrieBearbeiten(QgsMapToolAdvancedDigitizing):
         self._layer = umrisse
         self.layer_id = umrisse.id()
         self.punkte_id = punkte.id()
-        self.anlegen = anlegen
+        self.anlegen = modus == "anlegen"
+        self.zwischenablage = modus == "zwischenablage"
         self._fertig_aktiv = False
         self.fid = None
         self.pk = None
@@ -172,8 +208,12 @@ class SchachtgeometrieBearbeiten(QgsMapToolAdvancedDigitizing):
 
     def activate(self):
         super().activate()
-        self._meldung("Schachtmittelpunkt anklicken – " +
-                      ("Geometrie anlegen." if self.anlegen else "Geometrie ändern."))
+        if self.zwischenablage:
+            self._meldung("Ein Linienobjekt in QGIS kopieren (Strg+C), "
+                          "dann den Zielschacht anklicken.")
+        else:
+            self._meldung("Schachtmittelpunkt anklicken – " +
+                          ("Geometrie anlegen." if self.anlegen else "Geometrie ändern."))
 
     def _layer_ok(self):
         projekt = QgsProject.instance()
@@ -217,20 +257,29 @@ class SchachtgeometrieBearbeiten(QgsMapToolAdvancedDigitizing):
         feature = zeilen[0]
         geom = feature.geometry()
         leer = geom.isNull() or geom.isEmpty()
-        if self.anlegen and not leer:
-            raise ValueError("Dieser Schacht besitzt bereits einen Umriss. Bitte 'Geometrie ändern' wählen.")
-        if not self.anlegen and leer:
-            raise ValueError("Dieser Schacht besitzt noch keinen Umriss. Bitte 'Geometrie anlegen' wählen.")
-        if not leer and geom.wkbType() != QgsWkbTypes.MultiLineString:
-            raise ValueError("Nur 2D-MULTILINESTRING-Schachtumrisse werden unterstützt.")
-        teile = [[]] if leer else geom.asMultiPolyline()
-        if not leer and any(not _linie_gueltig(t, _geschlossen(t)) for t in teile):
-            raise ValueError("Der vorhandene Umriss enthält ungültige Linienteile.")
+        if self.zwischenablage:
+            teile = _zwischenablage_linien(self._layer.crs())
+            # Die native Einfügefunktion kann einen modalen CRS-Dialog öffnen.
+            if not self._layer_ok() or self.canvas_ref.mapTool() is not self:
+                return
+        else:
+            if self.anlegen and not leer:
+                raise ValueError("Dieser Schacht besitzt bereits einen Umriss. Bitte 'Geometrie ändern' wählen.")
+            if not self.anlegen and leer:
+                raise ValueError("Dieser Schacht besitzt noch keinen Umriss. Bitte 'Geometrie anlegen' wählen.")
+            if not leer and geom.wkbType() != QgsWkbTypes.MultiLineString:
+                raise ValueError("Nur 2D-MULTILINESTRING-Schachtumrisse werden unterstützt.")
+            teile = [[]] if leer else geom.asMultiPolyline()
+            if not leer and any(not _linie_gueltig(t, _geschlossen(t)) for t in teile):
+                raise ValueError("Der vorhandene Umriss enthält ungültige Linienteile.")
         self.fid, self.pk, self.alt = feature.id(), pk, QgsGeometry(geom)
         self.teile = teile
         self._zeichnen()
         name = str(punkt["schnam"])
-        if self.anlegen:
+        if self.zwischenablage:
+            self._meldung(f"{name}: Kopierten Umriss in der Vorschau prüfen. "
+                          "Rechtsklick übernimmt, Esc bricht ab.")
+        elif self.anlegen:
             self._meldung(f"{name}: Umriss mit Linksklick zeichnen, Rücktaste korrigiert, Rechtsklick schließt ab.")
         else:
             self._meldung(f"{name}: Stützpunkt anklicken und versetzen. Umschalt+Klick fügt ein, "
@@ -319,6 +368,9 @@ class SchachtgeometrieBearbeiten(QgsMapToolAdvancedDigitizing):
                 return
             if self.fid is None:
                 self._schacht_waehlen(event)
+                return
+            if self.zwischenablage:
+                self._meldung("Rechtsklick übernimmt den kopierten Umriss; Esc bricht ab.")
                 return
             ziel = QgsPointXY(self.toLayerCoordinates(self._layer, event.mapPoint()))
             if self.anlegen:

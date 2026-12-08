@@ -502,8 +502,8 @@ class CreateElements(QKanPlugin):
         )
         action = self.action_change_geom_schacht
         try:
-            anlegen = modus_waehlen()
-            if anlegen is None:
+            modus = modus_waehlen()
+            if modus is None:
                 return
             punkte, layer = schachtlayer()
             _formular_vorbereiten(punkte, layer)
@@ -516,7 +516,7 @@ class CreateElements(QKanPlugin):
                 if node is not None:
                     node.setItemVisibilityCheckedParentRecursive(True)
             self._schachtgeom_tool_entfernen()
-            tool = SchachtgeometrieBearbeiten(punkte, layer, anlegen)
+            tool = SchachtgeometrieBearbeiten(punkte, layer, modus)
             self._schachtgeom_tool = tool
             tool.setAction(action)
             self.iface.mapCanvas().setMapTool(tool)
