@@ -475,6 +475,7 @@ class QKan:
             safe_add_action(elementerzeugung, "Schacht erstellen")
             safe_add_action(elementerzeugung, "Haltung erstellen")
             safe_add_action(elementerzeugung, "Schacht verschieben")
+            safe_add_action(elementerzeugung, "Schachtgeometrie bearbeiten")
             safe_add_action(elementerzeugung, "Haltung verschieben")
             safe_add_action(elementerzeugung, "Anschlussleitung erstellen")
             safe_add_action(elementerzeugung, "Anschlussleitung verschieben")

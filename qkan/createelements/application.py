@@ -280,6 +280,8 @@ class _Werkzeugwechsel(QObject):
             self.iface.actionPan().trigger()
         if self.modul._anschluss_tool is tool:
             self.modul._anschluss_tool_entfernen()
+        if self.modul._schachtgeom_tool is tool:
+            self.modul._schachtgeom_tool_entfernen()
         self._abschluss_planen(geoeffnet)
 
     def _kartenwerkzeug_gewechselt(self, neu, alt=None):
@@ -325,6 +327,7 @@ class CreateElements(QKanPlugin):
         super().__init__(iface)
         self._anschluss_tool = None
         self._anschluss_erstellen = None
+        self._schachtgeom_tool = None
         self._kompakte_dialoge = None
         self._werkzeugwechsel = None
 
@@ -385,6 +388,14 @@ class CreateElements(QKanPlugin):
         )
         self.action_change_schacht.setCheckable(True)
         self.iface.action_change_schacht = self.action_change_schacht
+
+        self.action_change_geom_schacht = QKan.instance.add_action(
+            str(Path(__file__).parent / "res/icon_change_geom_schacht.png"),
+            text=self.tr("Schachtgeometrie bearbeiten"),
+            toolbar="QKan-Elementerzeugung", add_to_toolbar=False,
+            callback=self.run_change_geom_schacht,
+            parent=self.iface.mainWindow(), checkable=True,
+        )
 
         # Haltung ändern
         icon_change_haltung = str(
@@ -479,6 +490,60 @@ class CreateElements(QKanPlugin):
         """Startet das Werkzeug zum Verschieben eines Schachts."""
         from .move_schacht import change_schacht
         self._werkzeugwechsel.starten(self.action_change_schacht, change_schacht, change_schacht)
+
+    def run_change_geom_schacht(self):
+        self._werkzeugwechsel.starten(self.action_change_geom_schacht,
+                                     self._schachtgeom_starten)
+
+    def _schachtgeom_starten(self):
+        from .change_geom_schacht import (
+            SchachtgeometrieBearbeiten, modus_waehlen, schachtlayer,
+            _formular_vorbereiten, warnung,
+        )
+        action = self.action_change_geom_schacht
+        try:
+            anlegen = modus_waehlen()
+            if anlegen is None:
+                return
+            punkte, layer = schachtlayer()
+            _formular_vorbereiten(punkte, layer)
+            bereits_editierbar = layer.isEditable()
+            if not bereits_editierbar and not layer.startEditing():
+                raise ValueError("Bearbeitungsmodus für 'Geometrien' konnte nicht gestartet werden.")
+            self.iface.setActiveLayer(layer)
+            for ziel in (punkte, layer):
+                node = QgsProject.instance().layerTreeRoot().findLayer(ziel.id())
+                if node is not None:
+                    node.setItemVisibilityCheckedParentRecursive(True)
+            self._schachtgeom_tool_entfernen()
+            tool = SchachtgeometrieBearbeiten(punkte, layer, anlegen)
+            self._schachtgeom_tool = tool
+            tool.setAction(action)
+            self.iface.mapCanvas().setMapTool(tool)
+            action.setChecked(True)
+            self.iface.digitizeToolBar().show()
+            dock = self.iface.cadDockWidget()
+            dock.show()
+            enable = dock.enableAction()
+            if enable and enable.isEnabled() and not enable.isChecked():
+                enable.trigger()
+            if bereits_editierbar:
+                self.iface.messageBar().pushWarning(
+                    "QKan", "Vorhandene Bearbeitung bleibt aktiv; bitte Änderungen über QGIS speichern.")
+        except (ValueError, RuntimeError) as err:
+            self._schachtgeom_tool_entfernen()
+            action.setChecked(False)
+            warnung(str(err))
+
+    def _schachtgeom_tool_entfernen(self):
+        tool = self._schachtgeom_tool
+        self._schachtgeom_tool = None
+        if tool is None:
+            return
+        if self.iface.mapCanvas().mapTool() is tool:
+            self.iface.actionPan().trigger()
+        tool.dispose()
+        tool.deleteLater()
 
     def run_change_haltung(self):
         """Startet das Werkzeug zum Verschieben einer Haltung."""
@@ -666,13 +731,14 @@ class CreateElements(QKanPlugin):
             layer.setEditFormConfig(config)
 
     def _dropdowns_anlegen(self):
-        """Die sechs Menüaktionen unverändert als drei Toolbar-Dropdowns anbieten."""
+        """Die Menüaktionen als drei Toolbar-Dropdowns anbieten."""
         toolbar = QKan.instance.toolbar_5
         if toolbar is None:
             return
         settings = QSettings()
         gruppen = (
-            ("Schacht", self.action_create_schacht, self.action_change_schacht),
+            ("Schacht", self.action_create_schacht, self.action_change_schacht,
+             self.action_change_geom_schacht),
             ("Haltung", self.action_create_haltung, self.action_change_haltung),
             ("Anschlussleitung", self.action_create_anschlussleitung,
              self.action_change_anschlussleitung),
@@ -680,7 +746,8 @@ class CreateElements(QKanPlugin):
         # Bisherige Einzeleinstellungen auf die neuen Gruppen abbilden.
         # Sind beide früheren Buttons ausgeblendet, bleibt die Gruppe ausgeblendet.
         prefix = "QKan/toolbarButtons/QKan-Elementerzeugung/"
-        for name, erstellen, verschieben in gruppen:
+        for name, erstellen, verschieben, *weitere in gruppen:
+            aktionen = (erstellen, verschieben, *weitere)
             titel = self.tr(name)
             if not settings.contains(prefix + titel):
                 keys = [prefix + a.text() for a in (erstellen, verschieben)]
@@ -695,19 +762,19 @@ class CreateElements(QKanPlugin):
             toolbar.iconSizeChanged.connect(button.setIconSize)
             button.setPopupMode(QToolButton.InstantPopup)
             menu = QMenu(button)
-            menu.addAction(erstellen)
-            menu.addAction(verschieben)
+            for action in aktionen:
+                menu.addAction(action)
             button.setMenu(menu)
             button.setCheckable(True)
 
-            def aktualisieren(_checked=False, b=button, e=erstellen, v=verschieben, t=titel):
-                aktiv = v if v.isChecked() else e if e.isChecked() else None
+            def aktualisieren(_checked=False, b=button, e=erstellen, a=aktionen, t=titel):
+                aktiv = next((item for item in reversed(a) if item.isChecked()), None)
                 b.setChecked(aktiv is not None)
                 b.setIcon((aktiv or e).icon())
                 b.setToolTip(aktiv.text() + " (aktiv)" if aktiv is not None else t)
 
-            erstellen.toggled.connect(aktualisieren)
-            verschieben.toggled.connect(aktualisieren)
+            for action in aktionen:
+                action.toggled.connect(aktualisieren)
             aktualisieren()
             widget_action = toolbar.addWidget(button)
             widget_action.setText(titel)
@@ -785,4 +852,5 @@ class CreateElements(QKanPlugin):
         self.iface.projectRead.disconnect(self._prepare_project_forms)
         self.iface.actionAddFeature().changed.disconnect(self._sync_haltung_button)
         self._anschluss_tool_entfernen()
+        self._schachtgeom_tool_entfernen()
         super().unload()
