@@ -29,7 +29,7 @@
    </font>
   </property>
   <property name="windowTitle">
-   <string>Export nach DWA-150-XML Typ-B</string>
+   <string>Export nach DWA-150-XML Typ-Z</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="leftMargin">
@@ -193,7 +193,7 @@
              </font>
             </property>
             <property name="text">
-             <string>DWA-150-XML-Datei Typ-B (*.xml):</string>
+             <string>DWA-150-XML-Datei Typ-Z (*.xml):</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
