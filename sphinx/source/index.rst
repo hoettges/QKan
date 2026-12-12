@@ -22,6 +22,7 @@
     QKan_Daten
     QKan_qfield
     QKan_edit
+	QKan_spuelplan
     QKan_Zustandsklassifizierung
     QKan_Sanierungsbedarfszahl
     QKan_Substanzklassifizierung
@@ -42,6 +43,7 @@
     
     QKan_Formulare
     QKan_Tabellen
+    QKan_Synchro
 
 
 Register und Tabellen
