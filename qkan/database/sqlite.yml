@@ -1297,7 +1297,7 @@ INSERT INTO haltungen_untersucht
   (haltnam, bezugspunkt, untersuchrichtung, schoben, schunten,
    hoehe, breite, laenge,
    kommentar, createdat, baujahr, id,
-   geom, untersuchtag, untersucher, wetter, auftragsbezeichnung, strasse, bewertungsart,
+   geom, untersuchtag, untersucher, wetter, reinigung, auftragsbezeichnung, strasse, bewertungsart,
    bewertungstag, datenart, max_ZD, max_ZB, max_ZS)
 SELECT 
   :haltnam, :bezugspunkt, :untersuchrichtung, :schoben, :schunten, 
@@ -1321,7 +1321,7 @@ SELECT
       )
     ELSE GeomFromWKB(:geom, :epsg)
   END,
-  :untersuchtag, :untersucher, :wetter, :auftragsbezeichnung, :strasse, :bewertungsart,
+  :untersuchtag, :untersucher, :wetter, :reinigung, :auftragsbezeichnung, :strasse, :bewertungsart,
   :bewertungstag, :datenart, :max_ZD, :max_ZB, :max_ZS
 FROM
   (SELECT :schoben AS schoben, :schunten AS schunten) AS ha
@@ -1335,13 +1335,13 @@ INSERT INTO untersuchdat_haltung
   (untersuchhal, schoben, schunten, id, untersuchtag, untersuchrichtung, bandnr, videozaehler, 
     inspektionslaenge, filmtyp, video_start, video_ende, bw_bs, station, stationtext, timecode,
     video_offset, kuerzel, langtext, charakt1, charakt2, 
-    quantnr1, quantnr2, streckenschaden, streckenschaden_lfdnr, pos_von, pos_bis, foto_dateiname, 
+    quantnr1, quantnr2, streckenschaden, streckenschaden_lfdnr, pos_von, pos_bis, auskleidung, foto_dateiname, 
     film_dateiname, ordner_bild, ordner_video, ZD, ZB, ZS, kommentar, createdat)
 SELECT
   :untersuchhal, :schoben, :schunten, :id, :untersuchtag, :untersuchrichtung, :bandnr, :videozaehler, 
   :inspektionslaenge, :filmtyp, :video_start, :video_ende, :bw_bs, :station, :stationtext, :timecode,
   :video_offset, :kuerzel, :langtext, :charakt1, :charakt2, 
-  :quantnr1, :quantnr2, :streckenschaden, :streckenschaden_lfdnr, :pos_von, :pos_bis, 
+  :quantnr1, :quantnr2, :streckenschaden, :streckenschaden_lfdnr, :pos_von, :pos_bis, :auskleidung,
   :foto_dateiname, :film_dateiname, :ordner_bild, :ordner_video,
   :ZD, :ZB, :ZS, :kommentar, coalesce(:createdat, CURRENT_TIMESTAMP);"
 
@@ -1379,7 +1379,7 @@ INSERT INTO anschlussleitungen_untersucht
   (leitnam, bezugspunkt, untersuchrichtung, schoben, schunten,
    hoehe, breite, laenge,
    kommentar, createdat, baujahr, id,
-   geom, untersuchtag, untersucher, wetter, auftragsbezeichnung, strasse, bewertungsart, bewertungstag, datenart, max_ZD, max_ZB, max_ZS)
+   geom, untersuchtag, untersucher, wetter, reinigung, auftragsbezeichnung, strasse, bewertungsart, bewertungstag, datenart, max_ZD, max_ZB, max_ZS)
 SELECT 
   :leitnam, :bezugspunkt, :untersuchrichtung, :schoben, :schunten, 
   CASE WHEN :hoehe > 20 THEN :hoehe ELSE :hoehe*1000. END, 
@@ -1402,7 +1402,7 @@ SELECT
       )
     ELSE GeomFromWKB(:geom, :epsg)
   END, 
-  :untersuchtag, :untersucher, :wetter, :auftragsbezeichnung, :strasse, :bewertungsart,
+  :untersuchtag, :untersucher, :wetter, :reinigung, :auftragsbezeichnung, :strasse, :bewertungsart,
   :bewertungstag, :datenart, :max_ZD, :max_ZB, :max_ZS
 FROM
   (SELECT :schoben AS schoben, :schunten AS schunten) AS ha
@@ -1415,13 +1415,13 @@ database_insertdata_untersuchdat_anschlussleitung: "
 INSERT INTO untersuchdat_anschlussleitung
   (untersuchleit, schoben, schunten, id, untersuchtag, bandnr, videozaehler, 
     inspektionslaenge, station, stationtext, timecode, video_offset, kuerzel, langtext, charakt1, charakt2, 
-    quantnr1, quantnr2, streckenschaden, streckenschaden_lfdnr, pos_von, pos_bis, foto_dateiname, 
+    quantnr1, quantnr2, streckenschaden, streckenschaden_lfdnr, pos_von, pos_bis, auskleidung, foto_dateiname, 
     film_dateiname, ordner_bild, ordner_video, filmtyp, video_start, video_ende, bw_bs,
     ZD, ZB, ZS, kommentar, createdat)
 SELECT
   :untersuchleit, :schoben, :schunten, :id, :untersuchtag, :bandnr, :videozaehler, 
   :inspektionslaenge , :station, :stationtext, :timecode, :video_offset, :kuerzel, :langtext, :charakt1, :charakt2, 
-  :quantnr1, :quantnr2, :streckenschaden, :streckenschaden_lfdnr, :pos_von, :pos_bis, 
+  :quantnr1, :quantnr2, :streckenschaden, :streckenschaden_lfdnr, :pos_von, :pos_bis, :auskleidung,
   :foto_dateiname, :film_dateiname, :ordner_bild, :ordner_video, :filmtyp, :video_start, :video_ende, :bw_bs,
   :ZD, :ZB, :ZS, :kommentar, coalesce(:createdat, CURRENT_TIMESTAMP);"
 
@@ -1432,7 +1432,7 @@ INSERT INTO anschlussschaechte (
     druckdicht,
     entwart, strasse, baujahr, 
     urstation, ursprung, eigentum, teilgebiet, 
-    anschlusstyp, haltnam,
+    anschlusstyp, knotentyp, haltnam,
     simstatus, material,
     kommentar, createdat, 
     geom)
@@ -1442,7 +1442,7 @@ VALUES (
     :druckdicht, 
     coalesce(:entwart, 'Regenwasser'), :strasse, :baujahr, 
     :urstation, :ursprung, :eigentum, :teilgebiet, 
-    :anschlusstyp, :haltnam,
+    :anschlusstyp, :knotentyp, :haltnam,
     coalesce(:simstatus, 'vorhanden'), :material,
     :kommentar, coalesce(:createdat, CURRENT_TIMESTAMP),
     CASE WHEN :geom IS NULL
@@ -1455,7 +1455,7 @@ INSERT INTO schaechte_untersucht
   (schnam, durchm, bezugspunkt, id,
    kommentar, createdat, baujahr,
    geop, untersuchtag, untersucher, 
-   wetter, auftragsbezeichnung, strasse, bewertungsart, 
+   wetter, reinigung, auftragsbezeichnung, strasse, bewertungsart, 
    bewertungstag, datenart, max_ZD, max_ZB, max_ZS)
 SELECT
   :schnam,
@@ -1467,7 +1467,7 @@ SELECT
     ELSE GeomFromWKB(:geop, :epsg)
   END,
   :untersuchtag, :untersucher, 
-  :wetter, :auftragsbezeichnung, :strasse, :bewertungsart, 
+  :wetter, :reinigung, :auftragsbezeichnung, :strasse, :bewertungsart, 
   :bewertungstag, :datenart, 
   :max_ZD, :max_ZB, :max_ZS
 FROM
@@ -1479,7 +1479,7 @@ INSERT INTO untersuchdat_schacht
   (untersuchsch, id, untersuchtag, bandnr, videozaehler, timecode, kuerzel, langtext, 
     charakt1, charakt2, quantnr1, quantnr2, 
     streckenschaden, streckenschaden_lfdnr, pos_von, pos_bis, 
-    vertikale_lage, inspektionslaenge, bereich, 
+    verbindung, vertikale_lage, inspektionslaenge, bereich, 
     foto_dateiname, ordner_bild, film_dateiname, ordner_video, filmtyp, video_start, video_ende, bw_bs,
     ZD, ZB, ZS, 
     kommentar, createdat)
@@ -1487,7 +1487,7 @@ SELECT
   :untersuchsch, :id, :untersuchtag, :bandnr, :videozaehler, :timecode, :kuerzel, :langtext, 
     :charakt1, :charakt2, :quantnr1, :quantnr2, 
     :streckenschaden, :streckenschaden_lfdnr, :pos_von, :pos_bis, 
-    :vertikale_lage, :inspektionslaenge, :bereich, 
+    :verbindung, :vertikale_lage, :inspektionslaenge, :bereich, 
     :foto_dateiname, :ordner_bild, :film_dateiname, :ordner_video, :filmtyp, :video_start, :video_ende, :bw_bs,
     :ZD, :ZB, :ZS, 
     :kommentar, coalesce(:createdat, CURRENT_TIMESTAMP)
@@ -1517,9 +1517,9 @@ GeomFromWKB(:geom, :epsg));"
 
 database_insertdata_kanalreinigung: "
 INSERT INTO kanalreinigung
-  (reinigungsdatum, ablagerungen, reinigungszeit, fahrer, beifahrer, haltungsnummer, bemerkung, kontrolle, haltnam)
+  (reinigungsdatum, ablagerungen, reinigungszeit, fahrer, beifahrer, haltungsnummer, bemerkung, kontrolle, haltnam, createdat)
 VALUES (
-:reinigungsdatum, :ablagerungen, :reinigungszeit, :fahrer, :beifahrer, :haltungsnummer, :bemerkung, :kontrolle, :haltnam);"
+:reinigungsdatum, :ablagerungen, :reinigungszeit, :fahrer, :beifahrer, :haltungsnummer, :bemerkung, :kontrolle, :haltnam, :createdat);"
 
 database_insertdata_fotos: "
 INSERT INTO fotos

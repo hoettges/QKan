@@ -1,7 +1,17 @@
 Prüfung der Patterns in der Datei C:\FHAC\hoettges\Kanalprogramme\QKan\qkan\patterns.yml
 
+haltungen_untersucht
+ - reinigung                                          - fehlt
+untersuchdat_haltung
+ - auskleidung                                        - fehlt
 anschlussleitungen_untersucht                         - Tabelle fehlt
 untersuchdat_anschlussleitung                         - Tabelle fehlt
+schaechte_untersucht
+ - reinigung                                          - fehlt
+untersuchdat_schacht
+ - verbindung                                         - fehlt
+anschlussschaechte
+ - knotentyp                                          - fehlt
 linkfl                                                - Tabelle fehlt
 linksw                                                - Tabelle fehlt
 aussengebiete                                         - Tabelle fehlt
@@ -52,6 +62,9 @@ refdata                                               - Tabelle fehlt
 pruefliste                                            - Tabelle fehlt
 reflist_zustand                                       - Tabelle fehlt
 info                                                  - Tabelle fehlt
+fotos
+ - kuerzel                                            - fehlt
+ - station                                            - fehlt
 symbolkatalog                                         - Tabelle fehlt
 {tabnam}                                              - Tabelle fehlt
 {tabnam}_t                                            - Tabelle fehlt
@@ -68,24 +81,35 @@ database_insertdata_haltungen
  - xschun                                             - fehlt
  - yschun                                             - fehlt
 database_insertdata_haltungen_untersucht             
+ - reinigung                                          - fehlt
  - xschob                                             - fehlt
  - yschob                                             - fehlt
  - xschun                                             - fehlt
  - yschun                                             - fehlt
+database_insertdata_untersuchdat_haltung             
+ - auskleidung                                        - fehlt
 database_insertdata_anschlussleitungen               
  - xschob                                             - fehlt
  - yschob                                             - fehlt
  - xschun                                             - fehlt
  - yschun                                             - fehlt
 database_insertdata_anschlussleitungen_untersucht    
+ - reinigung                                          - fehlt
  - xschob                                             - fehlt
  - yschob                                             - fehlt
  - xschun                                             - fehlt
  - yschun                                             - fehlt
+database_insertdata_untersuchdat_anschlussleitung    
+ - auskleidung                                        - fehlt
 database_insertdata_schaechte                        
  - xsch                                               - fehlt
  - ysch                                               - fehlt
+database_insertdata_schaechte_untersucht             
+ - reinigung                                          - fehlt
+database_insertdata_untersuchdat_schacht             
+ - verbindung                                         - fehlt
 database_insertdata_anschlussschaechte               
+ - knotentyp                                          - fehlt
  - xsch                                               - fehlt
  - ysch                                               - fehlt
 database_insertdata_linkfl                            - SQL-Anweisung fehlt
@@ -115,6 +139,9 @@ database_insertdata_refdata                           - SQL-Anweisung fehlt
 database_insertdata_pruefliste                        - SQL-Anweisung fehlt
 database_insertdata_reflist_zustand                   - SQL-Anweisung fehlt
 database_insertdata_info                              - SQL-Anweisung fehlt
+database_insertdata_fotos                            
+ - kuerzel                                            - fehlt
+ - station                                            - fehlt
 database_insertdata_symbolkatalog                     - SQL-Anweisung fehlt
 database_insertdata_kanalreinigung                   
  - createdat                                          - fehlt

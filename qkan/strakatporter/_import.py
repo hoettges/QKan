@@ -1576,23 +1576,24 @@ class ImportTask():
         ):
             raise Exception(f"{self.__class__.__name__}: Fehler bei strakat_import Schächte untersucht")
 
-        sqlnam = "strakat_videos_schaechte"
-        params = {'ordner_video': self.ordner_video,}
-        if not self.db_qkan.sqlyml(
-            sqlnam=sqlnam,
-            stmt_category=sqlnam,
-            parameters=params,
-        ):
-            raise Exception(f"{self.__class__.__name__}: Fehler bei Videos Schächte")
-
-        sqlnam = "strakat_fotos_schaechte"
-        params = {'ordner_foto': self.ordner_foto,}
-        if not self.db_qkan.sqlyml(
-            sqlnam=sqlnam,
-            stmt_category=sqlnam,
-            parameters=params,
-        ):
-            raise Exception(f"{self.__class__.__name__}: Fehler bei Fotos Schächte")
+        # Änderung: Fotos und Videos zu Schächten nur noch in Tabelle untersuchdat_schacht
+        # sqlnam = "strakat_videos_schaechte"
+        # params = {'ordner_video': self.ordner_video,}
+        # if not self.db_qkan.sqlyml(
+        #     sqlnam=sqlnam,
+        #     stmt_category=sqlnam,
+        #     parameters=params,
+        # ):
+        #     raise Exception(f"{self.__class__.__name__}: Fehler bei Videos Schächte")
+        #
+        # sqlnam = "strakat_fotos_schaechte"
+        # params = {'ordner_foto': self.ordner_foto,}
+        # if not self.db_qkan.sqlyml(
+        #     sqlnam=sqlnam,
+        #     stmt_category=sqlnam,
+        #     parameters=params,
+        # ):
+        #     raise Exception(f"{self.__class__.__name__}: Fehler bei Fotos Schächte")
 
         anz_vorher = self._anzahl("untersuchdat_schacht")
 
@@ -1633,23 +1634,24 @@ class ImportTask():
         ):
             raise Exception(f"{self.__class__.__name__}: Fehler bei ")
 
-        sqlnam = "strakat_videos_haltungen"
-        params = {'ordner_video': self.ordner_video,}
-        if not self.db_qkan.sqlyml(
-            sqlnam=sqlnam,
-            stmt_category=sqlnam,
-            parameters=params,
-        ):
-            raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
-
-        sqlnam = "strakat_fotos_haltungen"
-        params = {'ordner_foto': self.ordner_foto,}
-        if not self.db_qkan.sqlyml(
-            sqlnam=sqlnam,
-            stmt_category=sqlnam,
-            parameters=params,
-        ):
-            raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
+        # Änderung: Fotos und Videos zu Haltungen nur noch in Tabelle untersuchdat_haltung
+        # sqlnam = "strakat_videos_haltungen"
+        # params = {'ordner_video': self.ordner_video,}
+        # if not self.db_qkan.sqlyml(
+        #     sqlnam=sqlnam,
+        #     stmt_category=sqlnam,
+        #     parameters=params,
+        # ):
+        #     raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
+        #
+        # sqlnam = "strakat_fotos_haltungen"
+        # params = {'ordner_foto': self.ordner_foto,}
+        # if not self.db_qkan.sqlyml(
+        #     sqlnam=sqlnam,
+        #     stmt_category=sqlnam,
+        #     parameters=params,
+        # ):
+        #     raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
 
         sqlnam = "strakat_untersuchdat_haltung"
         params = {'ordner_foto': self.ordner_foto, 'ordner_video': self.ordner_video}
@@ -1681,23 +1683,24 @@ class ImportTask():
         ):
             raise Exception(f"{self.__class__.__name__}: Fehler bei strakat_import Anschlussleitungen untersucht")
 
-        sqlnam = "strakat_videos_anschlussleitungen"
-        params = {'ordner_video': self.ordner_video,}
-        if not self.db_qkan.sqlyml(
-            sqlnam=sqlnam,
-            stmt_category=sqlnam,
-            parameters=params,
-        ):
-            raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
-
-        sqlnam = "strakat_fotos_anschlussleitungen"
-        params = {'ordner_foto': self.ordner_foto,}
-        if not self.db_qkan.sqlyml(
-            sqlnam=sqlnam,
-            stmt_category=sqlnam,
-            parameters=params,
-        ):
-            raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
+        # Änderung: Fotos und Videos zu Anschlussleitungen nur noch in Tabelle untersuchdat_anschlussleitung
+        # sqlnam = "strakat_videos_anschlussleitungen"
+        # params = {'ordner_video': self.ordner_video,}
+        # if not self.db_qkan.sqlyml(
+        #     sqlnam=sqlnam,
+        #     stmt_category=sqlnam,
+        #     parameters=params,
+        # ):
+        #     raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
+        #
+        # sqlnam = "strakat_fotos_anschlussleitungen"
+        # params = {'ordner_foto': self.ordner_foto,}
+        # if not self.db_qkan.sqlyml(
+        #     sqlnam=sqlnam,
+        #     stmt_category=sqlnam,
+        #     parameters=params,
+        # ):
+        #     raise Exception(f"{self.__class__.__name__}: Fehler bei {sqlnam}")
 
         sqlnam = "strakat_untersuchdat_anschlussleitung"
         params = {'ordner_foto': self.ordner_foto, 'ordner_video': self.ordner_video}

@@ -766,6 +766,8 @@ anschlussschaechte:
   - "entw*typ*"
   - "entw*ver*"
   - "kanalart*"
+  knotentyp:
+  - "knotentyp"
   strasse:
   - "stras*"
   - "straß*"
@@ -998,6 +1000,8 @@ untersuchdat_haltung:
   - "streck*schad*nr"
   streckenschaden:
   - "stre*scha"
+  auskleidung:
+  - "auskleidung"
   pos_von:
   - "pos*von"
   pos_bis:
@@ -1134,6 +1138,8 @@ haltungen_untersucht:
   datenart:
   - "dat*art"
   - "dat*typ"
+  reinigung:
+  - "reinigung"
   auftragsbezeichnung:
   - "auftrag*"
   max_ZD:
@@ -1227,6 +1233,8 @@ schaechte_untersucht:
   datenart:
   - "dat*art"
   - "dat*typ"
+  reinigung:
+  - "reinigung"
   auftragsbezeichnung:
   - "auftrag*"
   max_ZD:
@@ -1320,6 +1328,8 @@ untersuchdat_schacht:
   - "l*inspek*"
   bereich:
   - "berei*"
+  verbindung:
+  - "verbindung"
   foto_dateiname:
   - "*datei*foto"
   - "*datei*bild"

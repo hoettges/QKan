@@ -329,3 +329,4 @@ if __name__ == '__main__':
     logger.info(f'Vergleiche {filepatterns} und {filesql}')
 
     main(filepatterns, filesql)
+    print('Ergebnis siehe Datei "check_patterns.log"')

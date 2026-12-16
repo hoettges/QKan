@@ -43,7 +43,7 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;notizen&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Notizen_2587bda1_bb43_4345_ae3a_c134e85a92f2" patch_size="-1,-1" legend_exp="" name="Notizen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;notizen&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Notizen_2587bda1_bb43_4345_ae3a_c134e85a92f2" patch_size="-1,-1" legend_exp="" name="Notizen">
           <customproperties>
             <Option/>
           </customproperties>
@@ -58,17 +58,17 @@
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Auslass'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="auslass_20161221080207994" patch_size="0,0" legend_exp="" name="Auslässe">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Auslass'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="auslass_20161221080207994" patch_size="0,0" legend_exp="" name="Auslässe">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Speicher'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="speicher_20161221075653754" patch_size="0,0" legend_exp="" name="Speicher">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Speicher'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="speicher_20161221075653754" patch_size="0,0" legend_exp="" name="Speicher">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;anschlussschaechte&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="anschlussschaechte_40ba3139_67b9_43cf_9c10_1b62ad11f61b" patch_size="-1,-1" legend_exp="" name="HA-Schächte">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;anschlussschaechte&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="anschlussschaechte_40ba3139_67b9_43cf_9c10_1b62ad11f61b" patch_size="-1,-1" legend_exp="" name="HA-Schächte">
           <customproperties>
             <Option/>
           </customproperties>
@@ -78,7 +78,7 @@
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geom)" checked="Qt::Unchecked" providerKey="spatialite" expanded="1" id="Geometrien_53c691ed_4408_4aea_a1e3_95482f944a0b" patch_size="-1,-1" legend_exp="" name="Schachtgeometrien">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geom)" checked="Qt::Unchecked" providerKey="spatialite" expanded="0" id="Geometrien_53c691ed_4408_4aea_a1e3_95482f944a0b" patch_size="-1,-1" legend_exp="" name="Schachtgeometrien">
           <customproperties>
             <Option/>
           </customproperties>
@@ -97,7 +97,7 @@
             </Option>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;anschlussleitungen&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="HA_Leitungen_a15ec7ac_e753_4eed_8604_d5ffb8724574" patch_size="-1,-1" legend_exp="" name="HA-Leitungen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;anschlussleitungen&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="HA_Leitungen_a15ec7ac_e753_4eed_8604_d5ffb8724574" patch_size="-1,-1" legend_exp="" name="HA-Leitungen">
           <customproperties>
             <Option/>
           </customproperties>
@@ -107,37 +107,37 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Drossel'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="drosseln_207f9ebd_6ea3_471f_b2d6_f8075b271b18" patch_size="-1,-1" legend_exp="" name="Drosseln">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Drossel'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="drosseln_207f9ebd_6ea3_471f_b2d6_f8075b271b18" patch_size="-1,-1" legend_exp="" name="Drosseln">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Schieber'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="schieber_fbf0962b_83f8_4716_9e1d_81e730cc38c8" patch_size="-1,-1" legend_exp="" name="Schieber">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Schieber'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="schieber_fbf0962b_83f8_4716_9e1d_81e730cc38c8" patch_size="-1,-1" legend_exp="" name="Schieber">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'GrundSeitenauslass'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="grundseitenauslass_a55e1f5b_c607_42b6_ac36_7a95ac6d12c2" patch_size="-1,-1" legend_exp="" name="Grund-/Seitenauslässe">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'GrundSeitenauslass'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="grundseitenauslass_a55e1f5b_c607_42b6_ac36_7a95ac6d12c2" patch_size="-1,-1" legend_exp="" name="Grund-/Seitenauslässe">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'H-Regler'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="hregler_01cd099d_d829_448e_a928_ffc1040ce5dd" patch_size="-1,-1" legend_exp="" name="H-Regler">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'H-Regler'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="hregler_01cd099d_d829_448e_a928_ffc1040ce5dd" patch_size="-1,-1" legend_exp="" name="H-Regler">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Q-Regler'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="q_Regler_57813400_9ca1_47b5_a8c4_12a9903c1eb9" patch_size="-1,-1" legend_exp="" name="Q-Regler">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Q-Regler'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="q_Regler_57813400_9ca1_47b5_a8c4_12a9903c1eb9" patch_size="-1,-1" legend_exp="" name="Q-Regler">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Pumpe'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="pumpen_583cb538_0769_4e29_854e_673651cf1dc8" patch_size="-1,-1" legend_exp="" name="Pumpen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Pumpe'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="pumpen_583cb538_0769_4e29_854e_673651cf1dc8" patch_size="-1,-1" legend_exp="" name="Pumpen">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Wehr'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="wehre_ff594268_95b1_4bc1_a517_1fdcbebaf19c" patch_size="-1,-1" legend_exp="" name="Wehre">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp = 'Wehr'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="wehre_ff594268_95b1_4bc1_a517_1fdcbebaf19c" patch_size="-1,-1" legend_exp="" name="Wehre">
           <customproperties>
             <Option/>
           </customproperties>
@@ -147,12 +147,12 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;tezg&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Haltungsflächen_38cc9a58_a57d_487e_bbac_6000457b0748" patch_size="0,0" legend_exp="" name="Haltungsflächen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;tezg&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Haltungsflächen_38cc9a58_a57d_487e_bbac_6000457b0748" patch_size="0,0" legend_exp="" name="Haltungsflächen">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linkfl&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Anbindung20170920132347429" patch_size="0,0" legend_exp="" name="Anbindungen Flächen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linkfl&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Anbindung20170920132347429" patch_size="0,0" legend_exp="" name="Anbindungen Flächen">
           <customproperties>
             <Option/>
           </customproperties>
@@ -162,7 +162,7 @@
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;teilgebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Teilgebiete_786fa926_704f_4cb1_bc67_eb8571f2f6c0" patch_size="0,0" legend_exp="" name="Teilgebiete">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;teilgebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Teilgebiete_786fa926_704f_4cb1_bc67_eb8571f2f6c0" patch_size="0,0" legend_exp="" name="Teilgebiete">
           <customproperties>
             <Option/>
           </customproperties>
@@ -172,7 +172,7 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;einleit&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="einleit20171004110830029" patch_size="0,0" legend_exp="" name="Direkteinleitungen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;einleit&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="einleit20171004110830029" patch_size="0,0" legend_exp="" name="Direkteinleitungen">
           <customproperties>
             <Option/>
           </customproperties>
@@ -187,7 +187,7 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;aussengebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="aussengebiete_f10e164f_ca69_4195_a242_7885980a6eae" patch_size="0,0" legend_exp="" name="Außengebiete">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;aussengebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="aussengebiete_f10e164f_ca69_4195_a242_7885980a6eae" patch_size="0,0" legend_exp="" name="Außengebiete">
           <customproperties>
             <Option/>
           </customproperties>
@@ -262,7 +262,7 @@
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;symbole&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="STRAKAT_Symbole_c5a0aea8_3b45_434a_8528_11ed9f006eca" patch_size="-1,-1" legend_exp="" name="STRAKAT-Symbole">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;symbole&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="STRAKAT_Symbole_c5a0aea8_3b45_434a_8528_11ed9f006eca" patch_size="-1,-1" legend_exp="" name="STRAKAT-Symbole">
           <customproperties>
             <Option/>
           </customproperties>
@@ -272,32 +272,32 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;auslasstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="auslasstypen20161201095045204" patch_size="0,0" legend_exp="" name="Auslasstypen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;auslasstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="auslasstypen20161201095045204" patch_size="0,0" legend_exp="" name="Auslasstypen">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflusstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="abflussmodelle_b1368d23_11b7_4b53_86a9_44feb5d66c5f" patch_size="0,0" legend_exp="" name="Abflussmodelle">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflusstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="abflussmodelle_b1368d23_11b7_4b53_86a9_44feb5d66c5f" patch_size="0,0" legend_exp="" name="Abflussmodelle">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflussparameter&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Abflussparameter_KP_e16f4a36_8f43_4398_a67c_53cbd2e8d3e9" patch_size="0,0" legend_exp="" name="Abflussparameter">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflussparameter&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Abflussparameter_KP_e16f4a36_8f43_4398_a67c_53cbd2e8d3e9" patch_size="0,0" legend_exp="" name="Abflussparameter">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;bodenklassen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="bodenklassen20170516122309914" patch_size="0,0" legend_exp="" name="Bodenart">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;bodenklassen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="bodenklassen20170516122309914" patch_size="0,0" legend_exp="" name="Bodenart">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;eigentum&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="eigentum_a1c903df_4af8_4ecf_9da6_8892afa11450" patch_size="-1,-1" legend_exp="" name="Eigentum">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;eigentum&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="eigentum_a1c903df_4af8_4ecf_9da6_8892afa11450" patch_size="-1,-1" legend_exp="" name="Eigentum">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;entwaesserungsarten&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="entwaesserungsarten20161018090806784" patch_size="0,0" legend_exp="" name="Entwässerungsarten">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;entwaesserungsarten&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="entwaesserungsarten20161018090806784" patch_size="0,0" legend_exp="" name="Entwässerungsarten">
           <customproperties>
             <Option/>
           </customproperties>
@@ -307,12 +307,12 @@
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;knotentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="knotentypen_52223d4a_7631_4169_b6e4_0fa742c73d3c" patch_size="0,0" legend_exp="" name="Knotentypen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;knotentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="knotentypen_52223d4a_7631_4169_b6e4_0fa742c73d3c" patch_size="0,0" legend_exp="" name="Knotentypen">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;material&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="material_12f10425_b411_437a_86a9_64521d629453" patch_size="-1,-1" legend_exp="" name="Material">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;material&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="material_12f10425_b411_437a_86a9_64521d629453" patch_size="-1,-1" legend_exp="" name="Material">
           <customproperties>
             <Option/>
           </customproperties>
@@ -322,27 +322,27 @@
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;profile&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="profile20161018090721921" patch_size="0,0" legend_exp="" name="Profile">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;profile&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="profile20161018090721921" patch_size="0,0" legend_exp="" name="Profile">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;pumpentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="pumpentypen20161018090730556" patch_size="0,0" legend_exp="" name="Pumpentypen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;pumpentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="pumpentypen20161018090730556" patch_size="0,0" legend_exp="" name="Pumpentypen">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schachttypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="schachttypen_4be33fc7_32a2_4f96_b120_4253af1bd597" patch_size="0,0" legend_exp="" name="Schachttypen">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schachttypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="schachttypen_4be33fc7_32a2_4f96_b120_4253af1bd597" patch_size="0,0" legend_exp="" name="Schachttypen">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;symbolkatalog&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="symbolkatalog_2e1dd950_9b92_4458_bbe1_40bedb78d1d1" patch_size="-1,-1" legend_exp="" name="Symbolkatalog">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;symbolkatalog&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="symbolkatalog_2e1dd950_9b92_4458_bbe1_40bedb78d1d1" patch_size="-1,-1" legend_exp="" name="Symbolkatalog">
           <customproperties>
             <Option/>
           </customproperties>
         </layer-tree-layer>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;refdata&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="M150_Knotenarten_7ba0ccd4_a25e_4080_80d6_b879036e44c5" patch_size="-1,-1" legend_exp="" name="Alle Referenzdaten">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;refdata&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="M150_Knotenarten_7ba0ccd4_a25e_4080_80d6_b879036e44c5" patch_size="-1,-1" legend_exp="" name="Alle Referenzdaten">
           <customproperties>
             <Option/>
           </customproperties>
@@ -351,7 +351,7 @@
           <customproperties>
             <Option/>
           </customproperties>
-          <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;refdata&quot; sql=modul = 'm150porter' AND subject = 'import_knotentypen'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="M150_Knotenarten_78e55dc0_1779_4245_85c7_429e4555e5cd" patch_size="-1,-1" legend_exp="" name="M150 Knotenarten">
+          <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;refdata&quot; sql=modul = 'm150porter' AND subject = 'import_knotentypen'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="M150_Knotenarten_78e55dc0_1779_4245_85c7_429e4555e5cd" patch_size="-1,-1" legend_exp="" name="M150 Knotenarten">
             <customproperties>
               <Option/>
             </customproperties>
@@ -362,7 +362,7 @@
         <customproperties>
           <Option/>
         </customproperties>
-        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;pruefliste&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Fehlerliste_40e8abd8_6a45_4509_99a4_ee2cc507f346" patch_size="-1,-1" legend_exp="" name="Fehlerliste">
+        <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;pruefliste&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Fehlerliste_40e8abd8_6a45_4509_99a4_ee2cc507f346" patch_size="-1,-1" legend_exp="" name="Fehlerliste">
           <customproperties>
             <Option/>
           </customproperties>
@@ -50767,85 +50767,85 @@ def closeProject():
           <customproperties>
             <Option/>
           </customproperties>
-          <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="1" name="QKan">
+          <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="0" name="QKan">
             <customproperties>
               <Option/>
             </customproperties>
-            <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="atlas_c6514ebc_8bfe_4b74_b15b_110e87f6d0d3" patch_size="-1,-1" legend_exp="" name="atlas">
+            <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="atlas_c6514ebc_8bfe_4b74_b15b_110e87f6d0d3" patch_size="-1,-1" legend_exp="" name="atlas">
               <customproperties>
                 <Option/>
               </customproperties>
             </layer-tree-layer>
-            <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="haltungen_untersucht_bewertung_21e6e3af_8501_4cdb_bad8_a2bf08a16b47" patch_size="-1,-1" legend_exp="" name="haltungen_untersucht_bewertung">
+            <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="haltungen_untersucht_bewertung_21e6e3af_8501_4cdb_bad8_a2bf08a16b47" patch_size="-1,-1" legend_exp="" name="haltungen_untersucht_bewertung">
               <customproperties>
                 <Option/>
               </customproperties>
             </layer-tree-layer>
-            <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="Untersuchdat_haltung_bewertung_99e7e848_e5d2_47da_9e28_ad5dc712725f" patch_size="-1,-1" legend_exp="" name="Untersuchdat_haltung_bewertung">
+            <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="Untersuchdat_haltung_bewertung_99e7e848_e5d2_47da_9e28_ad5dc712725f" patch_size="-1,-1" legend_exp="" name="Untersuchdat_haltung_bewertung">
               <customproperties>
                 <Option/>
               </customproperties>
             </layer-tree-layer>
-            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="1" name="Zustandsdaten">
+            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="0" name="Zustandsdaten">
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte_untersucht&quot; (geop)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="schaechte_untersucht_057f1e2b_23bd_4c9b_b3d6_15bb6eedc796" patch_size="-1,-1" legend_exp="" name="Zustand_Schächte_gesamt">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte_untersucht&quot; (geop)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="schaechte_untersucht_057f1e2b_23bd_4c9b_b3d6_15bb6eedc796" patch_size="-1,-1" legend_exp="" name="Zustand_Schächte_gesamt">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;untersuchdat_schacht&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Untersuchdat_schacht_2cb42d68_83d5_4574_932c_36fe3ccc7135" patch_size="-1,-1" legend_exp="" name="Einzelschäden_Schächte">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;untersuchdat_schacht&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Untersuchdat_schacht_2cb42d68_83d5_4574_932c_36fe3ccc7135" patch_size="-1,-1" legend_exp="" name="Einzelschäden_Schächte">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen_untersucht&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="haltungen_untersucht_aa82edb8_17a1_46de_9c85_52ebc93a3d0d" patch_size="-1,-1" legend_exp="" name="Zustand_Haltungen_gesamt">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen_untersucht&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="haltungen_untersucht_aa82edb8_17a1_46de_9c85_52ebc93a3d0d" patch_size="-1,-1" legend_exp="" name="Zustand_Haltungen_gesamt">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;untersuchdat_haltung&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Untersuchdat_haltung_a6c1b54a_8938_44e9_b4a6_9b9f7c4f76b0" patch_size="-1,-1" legend_exp="" name="Einzelschäden_Haltungen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;untersuchdat_haltung&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Untersuchdat_haltung_a6c1b54a_8938_44e9_b4a6_9b9f7c4f76b0" patch_size="-1,-1" legend_exp="" name="Einzelschäden_Haltungen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
             </layer-tree-group>
-            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="1" name="Schächte">
+            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="0" name="Schächte">
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Schacht'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="schaechte20161220162259105" patch_size="0,0" legend_exp="" name="Schächte">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Schacht'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="schaechte20161220162259105" patch_size="0,0" legend_exp="" name="Schächte">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Auslass'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="auslass_20161221080207994" patch_size="0,0" legend_exp="" name="Auslässe">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Auslass'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="auslass_20161221080207994" patch_size="0,0" legend_exp="" name="Auslässe">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Speicher'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="speicher_20161221075653754" patch_size="0,0" legend_exp="" name="Speicher">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop) sql=schachttyp = 'Speicher'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="speicher_20161221075653754" patch_size="0,0" legend_exp="" name="Speicher">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="knotentyp_20161204084617148" patch_size="0,0" legend_exp="" name="Knotentyp">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schaechte&quot; (geop)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="knotentyp_20161204084617148" patch_size="0,0" legend_exp="" name="Knotentyp">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
             </layer-tree-group>
-            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="1" name="Haltungen">
+            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="0" name="Haltungen">
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp IS NULL or haltungstyp = 'Haltung'" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="haltungen20161016203756230" patch_size="0,0" legend_exp="" name="Haltungen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;haltungen&quot; (geom) sql=haltungstyp IS NULL or haltungstyp = 'Haltung'" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="haltungen20161016203756230" patch_size="0,0" legend_exp="" name="Haltungen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="anschlussleitungen_920de3f5_da30_411a_a85a_8f9a25d53312" patch_size="-1,-1" legend_exp="" name="Anschlussleitungen">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="anschlussleitungen_920de3f5_da30_411a_a85a_8f9a25d53312" patch_size="-1,-1" legend_exp="" name="Anschlussleitungen">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -50860,7 +50860,7 @@ def closeProject():
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="pumpen20161017080913064" patch_size="0,0" legend_exp="" name="Pumpen">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="pumpen20161017080913064" patch_size="0,0" legend_exp="" name="Pumpen">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -50870,12 +50870,12 @@ def closeProject():
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;einleit&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="einleit20171004110830029" patch_size="0,0" legend_exp="" name="Direkteinleitungen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;einleit&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="einleit20171004110830029" patch_size="0,0" legend_exp="" name="Direkteinleitungen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linksw&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Anbindungen_Direkteinleitungen_e3cf7f26_ce12_4d64_aca5_2d557b56cd0c" patch_size="0,0" legend_exp="" name="Anbindungen Direkteinleitungen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linksw&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Anbindungen_Direkteinleitungen_e3cf7f26_ce12_4d64_aca5_2d557b56cd0c" patch_size="0,0" legend_exp="" name="Anbindungen Direkteinleitungen">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -50885,12 +50885,12 @@ def closeProject():
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;aussengebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="aussengebiete_f10e164f_ca69_4195_a242_7885980a6eae" patch_size="0,0" legend_exp="" name="Außengebiete">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;aussengebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="aussengebiete_f10e164f_ca69_4195_a242_7885980a6eae" patch_size="0,0" legend_exp="" name="Außengebiete">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linkageb&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="linkageb_909dd60e_8c02_42d6_bb33_7e4cc1b5f81d" patch_size="0,0" legend_exp="" name="Anbindungen Außengebiete">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linkageb&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="linkageb_909dd60e_8c02_42d6_bb33_7e4cc1b5f81d" patch_size="0,0" legend_exp="" name="Anbindungen Außengebiete">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -50900,42 +50900,42 @@ def closeProject():
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linkfl&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Anbindung20170920132347429" patch_size="0,0" legend_exp="" name="Anbindungen Flächen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;linkfl&quot; (glink)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Anbindung20170920132347429" patch_size="0,0" legend_exp="" name="Anbindungen Flächen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;teilgebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Teilgebiete_786fa926_704f_4cb1_bc67_eb8571f2f6c0" patch_size="0,0" legend_exp="" name="Teilgebiete">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;teilgebiete&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Teilgebiete_786fa926_704f_4cb1_bc67_eb8571f2f6c0" patch_size="0,0" legend_exp="" name="Teilgebiete">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;tezg&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Haltungsflächen_38cc9a58_a57d_487e_bbac_6000457b0748" patch_size="0,0" legend_exp="" name="Haltungsflächen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;tezg&quot; (geom)" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Haltungsflächen_38cc9a58_a57d_487e_bbac_6000457b0748" patch_size="0,0" legend_exp="" name="Haltungsflächen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
             </layer-tree-group>
-            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="1" name="Referenztabellen">
+            <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="0" name="Referenztabellen">
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;entwaesserungsarten&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="entwaesserungsarten20161018090806784" patch_size="0,0" legend_exp="" name="Entwässerungsarten">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;entwaesserungsarten&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="entwaesserungsarten20161018090806784" patch_size="0,0" legend_exp="" name="Entwässerungsarten">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;pumpentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="pumpentypen20161018090730556" patch_size="0,0" legend_exp="" name="Pumpentypen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;pumpentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="pumpentypen20161018090730556" patch_size="0,0" legend_exp="" name="Pumpentypen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;profile&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="profile20161018090721921" patch_size="0,0" legend_exp="" name="Profile">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;profile&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="profile20161018090721921" patch_size="0,0" legend_exp="" name="Profile">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;auslasstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="auslasstypen20161201095045204" patch_size="0,0" legend_exp="" name="Auslasstypen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;auslasstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="auslasstypen20161201095045204" patch_size="0,0" legend_exp="" name="Auslasstypen">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -50945,37 +50945,37 @@ def closeProject():
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;bodenklassen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="bodenklassen20170516122309914" patch_size="0,0" legend_exp="" name="Bodenart">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;bodenklassen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="bodenklassen20170516122309914" patch_size="0,0" legend_exp="" name="Bodenart">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflussparameter&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="Abflussparameter_KP_e16f4a36_8f43_4398_a67c_53cbd2e8d3e9" patch_size="0,0" legend_exp="" name="Abflussparameter">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflussparameter&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="Abflussparameter_KP_e16f4a36_8f43_4398_a67c_53cbd2e8d3e9" patch_size="0,0" legend_exp="" name="Abflussparameter">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Unchecked" expanded="1" id="Abflussparameter_KP_185b462f_9d11_4ca5_9999_2a56598d3949" patch_size="0,0" legend_exp="" name="Abflussparameter KP">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Unchecked" expanded="0" id="Abflussparameter_KP_185b462f_9d11_4ca5_9999_2a56598d3949" patch_size="0,0" legend_exp="" name="Abflussparameter KP">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflusstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="abflussmodelle_b1368d23_11b7_4b53_86a9_44feb5d66c5f" patch_size="0,0" legend_exp="" name="Abflussmodelle">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;abflusstypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="abflussmodelle_b1368d23_11b7_4b53_86a9_44feb5d66c5f" patch_size="0,0" legend_exp="" name="Abflussmodelle">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;knotentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="knotentypen_52223d4a_7631_4169_b6e4_0fa742c73d3c" patch_size="0,0" legend_exp="" name="Knotentypen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;knotentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="knotentypen_52223d4a_7631_4169_b6e4_0fa742c73d3c" patch_size="0,0" legend_exp="" name="Knotentypen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schachttypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="schachttypen_4be33fc7_32a2_4f96_b120_4253af1bd597" patch_size="0,0" legend_exp="" name="Schachttypen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;schachttypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="schachttypen_4be33fc7_32a2_4f96_b120_4253af1bd597" patch_size="0,0" legend_exp="" name="Schachttypen">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;flaechentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="1" id="flaechentypen_ca71f66a_50bb_41cb_86df_8046fae64926" patch_size="0,0" legend_exp="" name="Flächentypen">
+              <layer-tree-layer legend_split_behavior="0" source="dbname='./demo.sqlite' table=&quot;flaechentypen&quot;" checked="Qt::Checked" providerKey="spatialite" expanded="0" id="flaechentypen_ca71f66a_50bb_41cb_86df_8046fae64926" patch_size="0,0" legend_exp="" name="Flächentypen">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -50985,12 +50985,12 @@ def closeProject():
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="speicherkennlinien20161218110320415" patch_size="0,0" legend_exp="" name="Speicherkennlinien">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="speicherkennlinien20161218110320415" patch_size="0,0" legend_exp="" name="Speicherkennlinien">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="profildaten20161218110256525" patch_size="0,0" legend_exp="" name="Profildaten">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="profildaten20161218110256525" patch_size="0,0" legend_exp="" name="Profildaten">
                 <customproperties>
                   <Option/>
                 </customproperties>
@@ -51000,29 +51000,29 @@ def closeProject():
               <customproperties>
                 <Option/>
               </customproperties>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="Schachtdaten_c3351765_d328_4faa_a54d_843cd870b7b8" patch_size="0,0" legend_exp="" name="Schachtdaten">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="Schachtdaten_c3351765_d328_4faa_a54d_843cd870b7b8" patch_size="0,0" legend_exp="" name="Schachtdaten">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="Haltungsdaten_9bdd4881_7fcc_4b01_8bfe_ff8f071685d6" patch_size="0,0" legend_exp="" name="Haltungsdaten">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="Haltungsdaten_9bdd4881_7fcc_4b01_8bfe_ff8f071685d6" patch_size="0,0" legend_exp="" name="Haltungsdaten">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="pumpen_data_c6c7faae_f7de_4dc2_badf_18e0c2320413" patch_size="0,0" legend_exp="" name="Pumpendaten">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="pumpen_data_c6c7faae_f7de_4dc2_badf_18e0c2320413" patch_size="0,0" legend_exp="" name="Pumpendaten">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
-              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="1" id="wehre_data_72995f5d_04e4_4261_ba14_04121e5df2fa" patch_size="0,0" legend_exp="" name="Wehrdaten">
+              <layer-tree-layer legend_split_behavior="0" checked="Qt::Checked" expanded="0" id="wehre_data_72995f5d_04e4_4261_ba14_04121e5df2fa" patch_size="0,0" legend_exp="" name="Wehrdaten">
                 <customproperties>
                   <Option/>
                 </customproperties>
               </layer-tree-layer>
             </layer-tree-group>
           </layer-tree-group>
-          <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="1" name="WMS-Karten">
+          <layer-tree-group groupLayer="" checked="Qt::Checked" expanded="0" name="WMS-Karten">
             <customproperties>
               <Option/>
             </customproperties>
@@ -51036,7 +51036,7 @@ def closeProject():
                 <Option/>
               </customproperties>
             </layer-tree-layer>
-            <layer-tree-layer legend_split_behavior="0" checked="Qt::Unchecked" expanded="1" id="Wikimedia_labelled_layer_b2ee89b8_d624_4d07_ab60_df5226e1ce9e" patch_size="-1,-1" legend_exp="" name="Wikimedia labelled layer">
+            <layer-tree-layer legend_split_behavior="0" checked="Qt::Unchecked" expanded="0" id="Wikimedia_labelled_layer_b2ee89b8_d624_4d07_ab60_df5226e1ce9e" patch_size="-1,-1" legend_exp="" name="Wikimedia labelled layer">
               <customproperties>
                 <Option/>
               </customproperties>

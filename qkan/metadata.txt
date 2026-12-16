@@ -25,7 +25,8 @@ changelog=
     3.4.24:
         - Datenaustausch mit Kamerawagen via M150-Format überarbeitet
         - Planungswerkzeug für Haltungen fängt Schächte und übernimmt Daten
-        - Videos und Fotos werden in den Tabellen "Videos" und "Fotos" verwaltet
+        - Videos und Fotos werden ausschließlich in den Tabellen "untersuchdat_haltung", "..._schacht" und "..._anschlussleitung" verwaltet
+        - Icon zur Filterung der Zustandsdaten nach Inspektionsdatum, Objekt, nur aktuelle, etc. ergänzt
     3.4.23:
         - STRAKAT-Import erkennt jetzt Hausanschlussleitungen als gelöscht, die intern zwar nicht direkt als gelöscht
           markiert sind, die aber an eine gelöschte Haltung anschließen
