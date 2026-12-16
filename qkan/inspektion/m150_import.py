@@ -79,7 +79,7 @@ ImportZiel = Union[int, QgsFeature]
 class _UnaufgeloesterReferenzwert(str):
     """Rohwert mit bis zur tatsächlichen Änderung verzögerter Warnung."""
 
-    def __new__(cls, wert: str, warnung: str) -> "_UnaufgeloesterReferenzwert":
+    def __new__(cls, wert: str, warnung: str) -> str:
         objekt = str.__new__(cls, wert)
         objekt._m150_warnung = warnung
         return objekt

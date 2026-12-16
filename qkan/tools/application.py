@@ -474,9 +474,11 @@ class QKanTools(QKanPlugin):
                     db_qkan.loadmodule('tools')
 
                     if self.dlgop.cb_textposition_akt.isChecked():
+                        logger.info("Schadenstext werden neu erzeugt ...")
                         Schadenstexte.setschadenstexte_haltungen(db_qkan)
                         Schadenstexte.setschadenstexte_schaechte(db_qkan)
                         Schadenstexte.setschadenstexte_anschlussleitungen(db_qkan)
+                        logger.info("Schadenstexte sind fertig!")
 
                     # Trigger Referenztabellen
                     triggerlist = [

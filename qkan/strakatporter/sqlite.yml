@@ -1227,7 +1227,7 @@ SELECT
 FROM sku
 LEFT JOIN schaechte_untersucht AS schunt USING (schnam, untersuchtag)
 WHERE schunt.pk IS NULL                             /* nur neue Schächte untersucht hinzufügen  */ 
-GROUP BY schnam, untersuchtag;"
+GROUP BY schnam;"
 
 strakat_untersuchdat_schacht: "
 WITH strassen AS (
@@ -1438,7 +1438,7 @@ WHERE  stk.laenge > 0.045 AND
        stb.hausanschlid = '00000000-0000-0000-0000-000000000000' AND
        (stk.zuflussnummer1 > 0 OR stk.abflussnummer1 > 0) AND               /* kein Symbol */ 
        (substr(stb.atv_kuerzel, 1, 1) not in ('C', 'D') OR substr(stb.atv_kuerzel, 2, 1) = '-') 
-GROUP BY stk.strakatid, stb.datum, stb.untersuchungsrichtung;"
+GROUP BY stk.strakatid;"
 
 strakat_untersuchdat_haltung: "
 WITH strassen AS (
@@ -1448,7 +1448,7 @@ WITH strassen AS (
 )
 INSERT INTO untersuchdat_haltung (
     untersuchhal, schoben, schunten,
-    id, untersuchtag,
+    id, untersuchtag, untersuchrichtung,
     inspektionslaenge, bandnr, videozaehler, station, timecode,
     langtext, kuerzel, charakt1, charakt2, quantnr1, quantnr2,
     streckenschaden, streckenschaden_lfdnr,
@@ -1462,6 +1462,10 @@ SELECT
     stk.schacht_unten               AS schunten,
     NULL                            AS id, 
     stb.datum                       AS untersuchtag,
+    CASE stb.untersuchungsrichtung
+        WHEN 0 THEN 'gegen Fließrichtung'
+        WHEN 1 THEN 'in Fließrichtung'
+        ELSE NULL END               AS untersuchrichtung,
     stk.laenge                      AS inspektionslaenge,
     stb.bandnr                      AS bandnr,
     stb.videozaehler                AS videozaehler,
@@ -1579,9 +1583,9 @@ SELECT
     stb.datum                           AS untersuchtag,
     stb.untersucher                     AS untersucher,
     CASE stb.untersuchungsrichtung
-    WHEN 0 THEN 'gegen Fließrichtung'
-    WHEN 1 THEN 'in Fließrichtung'
-    ELSE NULL END                       AS untersuchrichtung,
+        WHEN 0 THEN 'gegen Fließrichtung'
+        WHEN 1 THEN 'in Fließrichtung'
+        ELSE NULL END                   AS untersuchrichtung,
     CASE WHEN instr(lower(stb.wetter), 'trock') + 
                instr(lower(stb.wetter), 'kein Nied') > 0 THEN 1
           WHEN instr(lower(stb.wetter), 'reg')       > 0 THEN 2
@@ -1707,8 +1711,8 @@ SELECT
 FROM ua
 LEFT JOIN untersuchdat_anschlussleitung AS ud
     USING (
-        untersuchleit, schoben, schunten, untersuchtag, bandnr, streckenschaden_lfdnr, kuerzel, 
-        langtext
+        untersuchleit, schoben, schunten, untersuchtag, bandnr,
+        streckenschaden_lfdnr, kuerzel, langtext
     )
 WHERE ud.pk IS NULL;"
 

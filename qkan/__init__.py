@@ -45,6 +45,7 @@ PLUGIN_LIST = [
     "floodTools.application.FloodTools",
     "tools.application.QKanTools",
     "selection.application.Selection",
+    "zustandsdaten.application.FilterZustand",
     "neigung.application.Neigung",
     "uploadPostgis.application.UploadPostgis",
     "sync.application.Synchronisation",
@@ -467,10 +468,12 @@ class QKan:
 
             safe_add_action(zustand, "Zustandsklassen ermitteln")
             safe_add_action(zustand, "Sanierungsbedarfszahl ermitteln")
-            safe_add_action(substanz, "Substanzklassen ermitteln")
             safe_add_action(zustand, "Dateipfade suchen")
             safe_add_action(zustand, "Inspektionsdaten anpassen")
             safe_add_action(zustand, "Haltungsbericht")
+            safe_add_action(zustand, "Anzeigefilter Zustandsdaten")
+
+            safe_add_action(substanz, "Substanzklassen ermitteln")
 
             safe_add_action(elementerzeugung, "Schacht erstellen")
             safe_add_action(elementerzeugung, "Haltung erstellen")

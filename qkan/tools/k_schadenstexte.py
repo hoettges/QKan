@@ -4,9 +4,6 @@ from array import array
 from qgis.core import QgsGeometry, QgsPoint
 from qkan.database.dbfunc import DBConnection
 
-from qgis.utils import iface
-from qgis.core import Qgis, QgsCoordinateReferenceSystem, QgsProject
-
 logger = get_logger(f'QKan.{__file__}')
 
 
@@ -200,7 +197,8 @@ class Schadenstexte:
                   coalesce(laenge, 0) > 0.05 AND
                   uh.station IS NOT NULL AND
                   hu.geom IS NOT NULL AND
-                  uh.station IS NOT NULL 
+                  uh.station IS NOT NULL AND
+                  hu.untersuchrichtung IN ('gegen Fließrichtung', 'in Fließrichtung') 
             ORDER BY id, station"""
 
         if not db_qkan.sql(
@@ -667,7 +665,7 @@ class Schadenstexte:
                   uh.station IS NOT NULL AND
                   hu.geom IS NOT NULL AND
                   abs(uh.station) < 10000 AND
-                  hu.untersuchrichtung IS NOT NULL
+                  hu.untersuchrichtung IN ('gegen Fließrichtung', 'in Fließrichtung') 
             ORDER BY id, station"""
 
         if not db_qkan.sql(

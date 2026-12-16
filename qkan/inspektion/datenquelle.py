@@ -8,7 +8,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from types import SimpleNamespace
-from typing import Dict, Iterable, List, Mapping, Optional, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Tuple, Union
 
 import yaml
 from qgis.PyQt.QtWidgets import QInputDialog
@@ -491,7 +491,7 @@ class PostgresAbfragen:
         many: bool = False,
         mute_logger: bool = False,
         ignore: bool = False,
-        replacefun: object = None,
+        replacefun: Union[callable, None] = None,
     ) -> bool:
         """Führt eine benannte PostgreSQL-Abfrage lesend aus."""
         del stmt_category, mute_logger

@@ -36,8 +36,8 @@ class ShowVideo(QDialog):
 
     def show(self):
         """Aktualisiert die Schadensliste"""
-        self.showschaedencolumns = 100
-        #self.showlist()
+        # self.showschaedencolumns = 100
+        # self.showlist()
 
         ordner = QKan.config.videoRootPath
         get_database_QKan()
@@ -142,3 +142,108 @@ class ShowVideo(QDialog):
             # plt.axis("off")
             plt.connect('key_press_event', hide_foto)
             plt.show()
+
+class ShowMedien(QDialog):
+    """ersetzt langfristig die alte Bezeichnung"""
+    """Zeigt Haltungsschäden an"""
+    def __init__(self, filepath_relative, art, time_code = 0, video_offset = 0):
+        super(ShowMedien, self).__init__()
+
+        self.art = art
+
+        self.filepath_relative = filepath_relative
+
+        if video_offset in ['', None, 'NULL']:
+            self.video_offset = 0
+        else:
+            self.video_offset = float(video_offset)
+
+        if time_code in ['', None, 'NULL']:
+            self.time_code = 0
+        else:
+            self.time_code = float(time_code)
+
+        #self.show()
+
+    def show_foto(self):
+        """Zeigt ein Schadensfoto an"""
+
+        # Fenster zur Anzeige des Fotos mit der Taste [ESC] schliessen
+        def hide_foto(k):
+            if k.key == 'escape':
+                plt.close()
+
+        ordner = QKan.config.fotoRootPath
+
+        # Foto laden
+        if self.filepath_relative == '':
+            return
+
+        foto_path = os.path.normpath(os.path.join(ordner, self.filepath_relative)).lower()
+        try:
+            # Foto anzeigen
+            # plt.axis("off")
+            if plt.get_fignums() != []:
+                plt.close()
+            img = mpimg.imread(foto_path)
+            plt.imshow(img)
+            plt.connect('key_press_event', hide_foto)
+            plt.show()
+        except:
+            logger.warning_user(f"Foto {foto_path} existiert nicht")
+            return
+
+    def show_video(self):
+        """Zeigt ein SchadensVideo an"""
+
+        ordner = QKan.config.videoRootPath
+
+        try:
+            video = os.path.normpath(os.path.join(ordner, self.filepath_relative))
+            video = video.lower()
+            time_h = 0
+            timecode = self.time_code
+            if timecode > 0:
+                time_h = int(timecode / 1000000) if timecode > 1000000 else 0
+            time_m = (int(timecode / 10000) if timecode > 10000 else 0) - (time_h * 100)
+            time_s = (int(timecode / 100) if timecode > 100 else 0) - (time_h * 10000) - (time_m * 100)
+
+            video_offset = self.video_offset
+            time = float(time_h / 3600 + time_m / 60 + time_s + video_offset)
+
+            try:
+                window = Videoplayer(video=video, time=time)
+            except VlcLoadError:
+                logger.error_user("Could not open/find VLC. Is it installed?")
+            else:
+                window.show()
+                window.open_file()
+                window.exec_()
+
+        except ImportError:
+            raise Exception(
+                "The QKan main plugin has to be installed for this to work."
+            )
+
+
+    def show_panoramo(self):
+
+        ordner = QKan.config.videoRootPath
+
+        video = os.path.normpath(os.path.join(ordner, self.filepath_relative))
+        video = video.lower()
+        if os.path.exists(video):
+            system = sys.platform
+
+            try:
+                if system == "Windows":
+                    os.startfile(video)  # Windows öffnet die Datei mit Standardprogramm
+                elif system == "Darwin":  # macOS
+                    os.system(f"open '{video}'")
+                else:  # Linux
+                    os.system(f"xdg-open '{video}'")
+            except:
+                logger.warning_user(f"Video {video} existiert nicht")
+                return
+        else:
+            logger.warning_user(f"Video {video} existiert nicht")

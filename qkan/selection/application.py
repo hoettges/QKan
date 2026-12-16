@@ -1,6 +1,5 @@
 from qgis.gui import QgisInterface
 from PyQt5.QtWidgets import QToolBar, QToolButton, QMenu, QAction
-from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QIcon
 from qkan import QKan
 from qkan.database.dbfunc import DBConnection

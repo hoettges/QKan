@@ -88,20 +88,25 @@ class QKanOptionsDialog(QKanDialog, FORM_CLASS_qkanoptions):  # type: ignore
         self.tf_abstand_zustandstexte.textChanged.connect(self.changed_tf_abstand_zustandstexte)
         self.tf_abstand_zustandsbloecke.textChanged.connect(self.changed_tf_abstand_zustandsbloecke)
 
+        self.cb_textposition_akt.clicked.connect(self.click_textpositions_akt)
 
         self.pb_selectfotopath.clicked.connect(self.fotopath)
         self.pb_selectvideopath.clicked.connect(self.videopath)
 
         self.button_box.helpRequested.connect(self.click_help)
 
+        self.lf_warning1.setText("")
+        self.lf_warning2.setText("")
+        self.lf_warning3.setText("")
+
     def click_reset_fangradius(self) -> None:
-        self.tf_fangradius.setText("0.1")
+        self.tf_fangradius.setText("0.35")
 
     def click_reset_mindestflaeche(self) -> None:
         self.tf_mindestflaeche.setText("0.5")
 
     def click_reset_abstand_zustandstexte(self) -> None:
-        self.tf_abstand_zustandstexte.setText("0.1")
+        self.tf_abstand_zustandstexte.setText("0.45")
 
     def click_reset_abstand_zustandsbloecke(self) -> None:
         self.tf_abstand_zustandsbloecke.setText("0.1")
@@ -193,23 +198,23 @@ class QKanOptionsDialog(QKanDialog, FORM_CLASS_qkanoptions):  # type: ignore
             return
         if abstand_zustandstexte > 5:
             self.tf_abstand_zustandstexte.setStyleSheet("border: 2px solid red; color: red")
-            self.lf_warning_2.setText("Wert zu groß!")
-            self.lf_warning_2.setStyleSheet("color: red; font: bold;")
+            self.lf_warning2.setText("Wert zu groß!")
+            self.lf_warning2.setStyleSheet("color: red; font: bold;")
             self.lf_unit_abstand_zustandstexte.setStyleSheet("color: red")
         elif abstand_zustandstexte < 0.01:
             self.tf_abstand_zustandstexte.setStyleSheet("border: 2px solid red; color: red")
-            self.lf_warning_2.setText("Wert zu klein!")
-            self.lf_warning_2.setStyleSheet("color: red; font: bold;")
+            self.lf_warning2.setText("Wert zu klein!")
+            self.lf_warning2.setStyleSheet("color: red; font: bold;")
             self.lf_unit_abstand_zustandstexte.setStyleSheet("color: red")
         elif abstand_zustandstexte > abstand_zustandsbloecke:
             self.tf_abstand_zustandstexte.setStyleSheet("border: 2px solid red; color: red")
-            self.lf_warning_2.setText("Wert sollte nicht größer als Abstand zwischen Textblöcken sein!")
-            self.lf_warning_2.setStyleSheet("color: red; font: bold;")
+            self.lf_warning2.setText("Wert sollte nicht größer als Abstand zwischen Textblöcken sein!")
+            self.lf_warning2.setStyleSheet("color: red; font: bold;")
             self.lf_unit_abstand_zustandstexte.setStyleSheet("color: red")
         else:
             self.tf_abstand_zustandstexte.setStyleSheet("border: 1px solid black;")
-            self.lf_warning_2.setText("")
-            self.lf_warning_2.setStyleSheet("color: black; font: bold;")
+            self.lf_warning2.setText("")
+            self.lf_warning2.setStyleSheet("color: black; font: bold;")
             self.lf_unit_abstand_zustandstexte.setStyleSheet("color: black")
 
     def changed_tf_abstand_zustandsbloecke(self):
@@ -221,29 +226,38 @@ class QKanOptionsDialog(QKanDialog, FORM_CLASS_qkanoptions):  # type: ignore
             return
         if abstand_zustandsbloecke > 7:
             self.tf_abstand_zustandsbloecke.setStyleSheet("border: 2px solid red; color: red")
-            self.lf_warning_2.setText("Wert zu groß!")
-            self.lf_warning_2.setStyleSheet("color: red; font: bold;")
+            self.lf_warning2.setText("Wert zu groß!")
+            self.lf_warning2.setStyleSheet("color: red; font: bold;")
             self.tf_abstand_zustandsbloecke.setStyleSheet("color: red")
         elif abstand_zustandsbloecke < 0.01:
             self.tf_abstand_zustandsbloecke.setStyleSheet("border: 2px solid red; color: red")
-            self.lf_warning_2.setText("Wert zu klein!")
-            self.lf_warning_2.setStyleSheet("color: red; font: bold;")
+            self.lf_warning2.setText("Wert zu klein!")
+            self.lf_warning2.setStyleSheet("color: red; font: bold;")
             self.tf_abstand_zustandsbloecke.setStyleSheet("color: red")
         elif abstand_zustandsbloecke < abstand_zustandstexte:
             self.tf_abstand_zustandsbloecke.setStyleSheet("border: 2px solid red; color: red")
-            self.lf_warning_2.setText("Wert sollte nicht kleiner als Abstand zwischen Zustandstexten sein!")
-            self.lf_warning_2.setStyleSheet("color: red; font: bold;")
+            self.lf_warning2.setText("Wert sollte nicht kleiner als Abstand zwischen Zustandstexten sein!")
+            self.lf_warning2.setStyleSheet("color: red; font: bold;")
             self.tf_abstand_zustandsbloecke.setStyleSheet("color: red")
         else:
             self.tf_abstand_zustandsbloecke.setStyleSheet("border: 1px solid black;")
-            self.lf_warning_2.setText("")
-            self.lf_warning_2.setStyleSheet("color: black; font: bold;")
+            self.lf_warning2.setText("")
+            self.lf_warning2.setStyleSheet("color: black; font: bold;")
             self.tf_abstand_zustandsbloecke.setStyleSheet("color: black")
+
+    def click_textpositions_akt(self, clicked: bool):
+        """Warnung anzeigen"""
+        if clicked:
+            self.lf_warning3.setText("Das Aktualisieren der Schadenstext kann einige Minuten dauern!")
+            self.lf_warning3.setStyleSheet("color: orange; font: bold;")
+        else:
+            self.lf_warning3.setText("")
+            self.lf_warning3.setStyleSheet("color: black; font: bold;")
 
     def fotopath(self):
         ordner = QFileDialog.getExistingDirectory(
             self,
-            self.tr("Ordner Pfad"),
+            self.tr("Hauptverzeichnis der Fotos"),
 
         )
         if ordner:
@@ -253,7 +267,7 @@ class QKanOptionsDialog(QKanDialog, FORM_CLASS_qkanoptions):  # type: ignore
     def videopath(self):
         ordner = QFileDialog.getExistingDirectory(
             self,
-            self.tr("Ordner Pfad"),
+            self.tr("Hauptverzeichnis der Fotos"),
 
         )
         if ordner:

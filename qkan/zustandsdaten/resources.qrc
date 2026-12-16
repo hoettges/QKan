@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/plugins/qkan/zustandsdaten" >
+        <file>res/icon_filter.png</file>
+    </qresource>
+</RCC>
