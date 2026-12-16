@@ -495,55 +495,20 @@ inspektion_medien_schadenscodes: |-
   WHERE TRIM(COALESCE(code, '')) <> ''
   ORDER BY code;
 
-# depricated
-# inspektion_medien_fotos_zusatz: |-
-#   SELECT pk, name, untersuchtag, objekt, datei, NULL AS untersuchrichtung, 'fotos' AS quelle
-#   FROM fotos
-#   WHERE objekt = :object_type AND name = :object_name
-#     AND (:all_dates = 1 OR untersuchtag = :date_value)
-#     AND datei IS NOT NULL AND TRIM(datei) <> ''
-#   ORDER BY untersuchtag DESC, pk;
-
-# depricated
-# inspektion_medien_videos_zusatz: |-
-#   SELECT pk, name, untersuchtag, objekt, datei, untersuchrichtung, 'videos' AS quelle
-#   FROM videos
-#   WHERE objekt = :object_type AND name = :object_name
-#     AND (:all_dates = 1 OR untersuchtag = :date_value)
-#     AND datei IS NOT NULL AND TRIM(datei) <> ''
-#   ORDER BY untersuchtag DESC, pk;
-
-inspektion_medien_haltung: |-
-  SELECT DISTINCT pk, untersuchhal AS name, untersuchtag, 'Haltung' AS objekt, 
-    CASE WHEN :media_type = 'Bild' THEN foto_dateiname
-         WHEN :media_type = 'Video' THEN film_dateiname END AS datei,
-    untersuchrichtung, 'videos' AS quelle
-  FROM untersuchdat_haltung
-  WHERE untersuchhal = :object_name
+inspektion_medien_fotos_zusatz: |-
+  SELECT pk, name, untersuchtag, objekt, datei, NULL AS untersuchrichtung, 'fotos' AS quelle
+  FROM fotos
+  WHERE objekt = :object_type AND name = :object_name
     AND (:all_dates = 1 OR untersuchtag = :date_value)
-    AND foto_dateiname IS NOT NULL AND TRIM(foto_dateiname) <> ''
+    AND datei IS NOT NULL AND TRIM(datei) <> ''
   ORDER BY untersuchtag DESC, pk;
 
-inspektion_medien_schacht: |-
-  SELECT DISTINCT pk, untersuchsch AS name, untersuchtag, 'Schacht' AS objekt, 
-    CASE WHEN :media_type = 'Bild' THEN foto_dateiname
-         WHEN :media_type = 'Video' THEN film_dateiname END AS datei,
-    NULL AS untersuchrichtung, 'videos' AS quelle
-  FROM untersuchdat_schacht
-  WHERE untersuchsch = :object_name
+inspektion_medien_videos_zusatz: |-
+  SELECT pk, name, untersuchtag, objekt, datei, untersuchrichtung, 'videos' AS quelle
+  FROM videos
+  WHERE objekt = :object_type AND name = :object_name
     AND (:all_dates = 1 OR untersuchtag = :date_value)
-    AND foto_dateiname IS NOT NULL AND TRIM(foto_dateiname) <> ''
-  ORDER BY untersuchtag DESC, pk;
-
-inspektion_medien_anschlussleitung: |-
-  SELECT DISTINCT pk, untersuchleit AS name, untersuchtag, 'Anschlussleitung' AS objekt, 
-    CASE WHEN :media_type = 'Bild' THEN foto_dateiname
-         WHEN :media_type = 'Video' THEN film_dateiname END AS datei,
-    'gegen Fließrichtung' AS untersuchrichtung, 'videos' AS quelle
-  FROM untersuchdat_anschlussleitung
-  WHERE untersuchleit = :object_name
-    AND (:all_dates = 1 OR untersuchtag = :date_value)
-    AND foto_dateiname IS NOT NULL AND TRIM(foto_dateiname) <> ''
+    AND datei IS NOT NULL AND TRIM(datei) <> ''
   ORDER BY untersuchtag DESC, pk;
 
 inspektion_medien_zusatztermine: |-

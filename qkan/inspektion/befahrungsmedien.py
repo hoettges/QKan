@@ -137,12 +137,6 @@ OBJECT_CONFIG = {
 
 MEDIEN_DATENQUELLEN_TABELLEN = ("haltungen", "schaechte", "anschlussleitungen")
 
-MEDIEN_SQLS = {
-    'Haltung': 'inspektion_medien_haltung',
-    'Schacht': 'inspektion_medien_schacht',
-    'Anschlussleitung': 'inspektion_medien_anschlussleitung',
-}
-
 TABELLEN_GEOMETRIEFELDER = {
     "haltungen": "geom",
     "schaechte": "geop",
@@ -2741,13 +2735,11 @@ class BefahrungsmedienDialog(QDialog):
         # Verbindung gelesen; der Medien-Arbeitsthread erhält nur Kopien der Zeilen.
         additional_media = []
         object_name = self.cb_objekt.currentText().strip()
-        object_type = self.cb_objektart.currentText()
-        query_medien = MEDIEN_SQLS[object_type]
-        for media_type, query_name in (("Bild", query_medien),
-                                       ("Video", query_medien)):
+        for media_type, query_name in (("Bild", "inspektion_medien_fotos_zusatz"),
+                                       ("Video", "inspektion_medien_videos_zusatz")):
             rows = self._datenbankabfrage(query_name, {
                 "object_name": object_name,
-                "media_type": media_type,
+                "object_type": self.cb_objektart.currentText(),
                 "date_value": self.current_date_value,
                 "all_dates": 1 if self.current_all_dates else 0,
             })
