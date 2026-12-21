@@ -51,6 +51,7 @@ from qgis.PyQt.QtWidgets import (
 )
 from qgis.core import (
     Qgis,
+    QgsExpression,
     QgsFeature,
     QgsFeatureRequest,
     QgsGeometry,
@@ -1685,7 +1686,7 @@ class BefahrungsmedienDialog(QDialog):
         layer = self._tabellenlayer(table_name)
         candidates: list[QgsFeature] = []
         if layer is not None and layer.isValid():
-            for feature in layer.getFeatures():
+            for feature in layer.getFeatures(self._objektfilter(object_column, object_name)):
                 if self._wert_fuer_vergleich(feature[object_column]) != object_name:
                     continue
                 if date_value and self._wert_fuer_vergleich(feature["untersuchtag"]) != date_value:
@@ -1711,7 +1712,7 @@ class BefahrungsmedienDialog(QDialog):
         base_layer = self._tabellenlayer(base_table)
         if base_layer is None or not base_layer.isValid():
             return None
-        for feature in base_layer.getFeatures():
+        for feature in base_layer.getFeatures(self._objektfilter(base_column, object_name)):
             if self._wert_fuer_vergleich(feature[base_column]) == object_name:
                 return {
                     "attributes": {name: feature[name] for name in feature.fields().names()},
@@ -1763,6 +1764,17 @@ class BefahrungsmedienDialog(QDialog):
         factor = -1 if clock in (7, 8, 9, 10, 11) else 1
         return -factor if reversed_direction else factor
 
+    @staticmethod
+    def _objektfilter(spalte: str, wert: Any) -> QgsFeatureRequest:
+        """Lässt die Datenbank nach einem Objektnamen filtern (WHERE spalte = wert),
+        statt alle Datensätze in Python zu durchlaufen."""
+
+        ausdruck = (
+            f"{QgsExpression.quotedColumnRef(spalte)} = "
+            f"{QgsExpression.quotedValue(_text_sicher_lesen(wert).strip())}"
+        )
+        return QgsFeatureRequest().setFilterExpression(ausdruck)
+
     def _anschlussinformationen_laden(
         self,
         object_name: str,
@@ -1797,7 +1809,7 @@ class BefahrungsmedienDialog(QDialog):
             return []
 
         result: list[dict[str, Any]] = []
-        for feature in layer.getFeatures():
+        for feature in layer.getFeatures(self._objektfilter("haltnam", object_name)):
             if self._wert_fuer_vergleich(feature["haltnam"]) != object_name:
                 continue
             geom_station: Optional[float] = None
